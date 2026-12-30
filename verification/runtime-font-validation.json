@@ -1,0 +1,518 @@
+{
+  "schema": "pc1512-runtime-character-rom-validation-v1",
+  "base_commit": "c38ab46fbea20da20145a23752e643f36b6e57bb",
+  "physical_tested": false,
+  "commercial_BIOS_DOS_executed": false,
+  "ARM_firmware_executed_or_changed": false,
+  "SD_flash_JTAG_changed": false,
+  "font_bytes_in_source_simulator_or_RBF": false,
+  "boards": {
+    "sidi": {
+      "build_directory": "sidi-runtime-font-v5",
+      "resources": {
+        "logic_elements": 21131,
+        "M9K": 58,
+        "free_LE": 1189,
+        "free_M9K": 8
+      },
+      "profile": {
+        "CPU_MHz": 8,
+        "cache_KiB": 8,
+        "VDU_MHz": 48,
+        "SDRAM_MHz": 96,
+        "seed": 7
+      },
+      "all_current_compiled_inputs_verified": 127,
+      "gate": {
+        "TIMING_PASSED": "1",
+        "SPI_EXCEPTION_PRESENT": "1",
+        "SAM7S_WORST_CASE_CLOSED": "0",
+        "TRIAL_ELIGIBLE": "1"
+      },
+      "RBF_sha256": "2fe4a40b7a7dd48e73ce657e1faaaaaec582ae85ac1918dc392264af48fd6b72",
+      "RBF_local_only": true,
+      "reports_sha256": {
+        "pc1512.fit.summary": "dbf3941d2cca6b973ef1bab62f3d561438c4d64d239b575fc0de64a9f4cade8e",
+        "pc1512.fit.rpt": "41fcdcd547b2d6fe56f78d1d5e2f182ef10366db5f3ab94f9e2f090a4f44c4f5",
+        "map.log": "9bc809748bad754d1a0f8e9f9389bf78e6762744d6ed4d4fcffc344edf2fd3ee",
+        "fit.log": "fc5fbcbcec25b7c68dde4a7713a5adc496a62f1ba8f1722ba8bcc71a0ee0e564",
+        "sta.log": "2605cf82197483366fb2795517288d3ef989ad122ca2e3677573227c82f7d720",
+        "asm.log": "c2ebe7e3b33c8767bd0a15a0c05ec0800a1b8ff72210312741955b66299eaddb",
+        "prepared.json": "0aec3f687de415ed77b46be858db8ef991306424144cc03dc8abc31022342e42",
+        "build-result.json": "a89177cd4e8f988b6949e7795d35501d9bb83ffa6e19cb97454121a4d7da2cdd",
+        "timing-gate.txt": "0db2666beefcd4f19050d2bcc3de69c18d597b18f79fb1efc4f1cc0698181f30",
+        "timing-summary.txt": "ec4cf911b1b0bd49490fc1767d220c3e2f00fd719e8392ca64f245b982fdcdfe",
+        "pc1512.map.rpt": "b0bf4a8aee56b0ed84835a59526f47d56d2cab35fda0369ceba732afa3b0ce0f"
+      },
+      "timing_summary": [
+        "CORNER 0 8_slow_1200mv_85c",
+        "setup 0.030",
+        "hold 0.420",
+        "recovery 11.977",
+        "removal 1.196",
+        "SAM7S_INFO setup -1.369 clock 2.338 data 3.161 total 5.499",
+        "CORNER 1 8_slow_1200mv_0c",
+        "setup 0.550",
+        "hold 0.384",
+        "recovery 12.679",
+        "removal 1.104",
+        "SAM7S_INFO setup -0.835 clock 2.143 data 2.822 total 4.965",
+        "CORNER 2 MIN_fast_1200mv_0c",
+        "setup 1.167",
+        "hold 0.154",
+        "recovery 15.422",
+        "removal 0.508",
+        "SAM7S_INFO setup 0.996 clock 1.43 data 1.704 total 3.134"
+      ],
+      "SPI_corners": [
+        {
+          "corner": "0",
+          "condition": "8_slow_1200mv_85c",
+          "clock_pin_to_register_ns": "2.338",
+          "register_to_pin_ns": "3.161",
+          "pin_delay_ns": "5.499",
+          "limit_ns": "5.600",
+          "limit_margin_ns": "0.101",
+          "SAM7S_info_margin_ns": "-1.369",
+          "setup_slack_ns": "0.081",
+          "hold_slack_ns": "5.296",
+          "IOE": "1",
+          "direct_SCK": "1",
+          "falling_launch": "1",
+          "falling_capture": "1"
+        },
+        {
+          "corner": "1",
+          "condition": "8_slow_1200mv_0c",
+          "clock_pin_to_register_ns": "2.143",
+          "register_to_pin_ns": "2.822",
+          "pin_delay_ns": "4.965",
+          "limit_ns": "5.600",
+          "limit_margin_ns": "0.635",
+          "SAM7S_info_margin_ns": "-0.835",
+          "setup_slack_ns": "0.615",
+          "hold_slack_ns": "4.791",
+          "IOE": "1",
+          "direct_SCK": "1",
+          "falling_launch": "1",
+          "falling_capture": "1"
+        },
+        {
+          "corner": "2",
+          "condition": "MIN_fast_1200mv_0c",
+          "clock_pin_to_register_ns": "1.43",
+          "register_to_pin_ns": "1.704",
+          "pin_delay_ns": "3.134",
+          "limit_ns": "5.600",
+          "limit_margin_ns": "2.466",
+          "SAM7S_info_margin_ns": "0.996",
+          "setup_slack_ns": "2.446",
+          "hold_slack_ns": "3.037",
+          "IOE": "1",
+          "direct_SCK": "1",
+          "falling_launch": "1",
+          "falling_capture": "1"
+        }
+      ],
+      "mapped_font_RAM": [
+        {
+          "name": "altsyncram:plane[0].ram|altsyncram_ves1:auto_generated|ALTSYNCRAM",
+          "type": "AUTO",
+          "port_depth": 4096,
+          "port_width": 2,
+          "size_bits": 8192,
+          "initialization_file": null
+        },
+        {
+          "name": "altsyncram:plane[1].ram|altsyncram_ves1:auto_generated|ALTSYNCRAM",
+          "type": "AUTO",
+          "port_depth": 4096,
+          "port_width": 2,
+          "size_bits": 8192,
+          "initialization_file": null
+        },
+        {
+          "name": "altsyncram:plane[2].ram|altsyncram_ves1:auto_generated|ALTSYNCRAM",
+          "type": "AUTO",
+          "port_depth": 4096,
+          "port_width": 2,
+          "size_bits": 8192,
+          "initialization_file": null
+        },
+        {
+          "name": "altsyncram:plane[3].ram|altsyncram_ves1:auto_generated|ALTSYNCRAM",
+          "type": "AUTO",
+          "port_depth": 4096,
+          "port_width": 2,
+          "size_bits": 8192,
+          "initialization_file": null
+        },
+        {
+          "name": "altsyncram:plane[4].ram|altsyncram_ves1:auto_generated|ALTSYNCRAM",
+          "type": "AUTO",
+          "port_depth": 4096,
+          "port_width": 2,
+          "size_bits": 8192,
+          "initialization_file": null
+        },
+        {
+          "name": "altsyncram:plane[5].ram|altsyncram_ves1:auto_generated|ALTSYNCRAM",
+          "type": "AUTO",
+          "port_depth": 4096,
+          "port_width": 2,
+          "size_bits": 8192,
+          "initialization_file": null
+        },
+        {
+          "name": "altsyncram:plane[6].ram|altsyncram_ves1:auto_generated|ALTSYNCRAM",
+          "type": "AUTO",
+          "port_depth": 4096,
+          "port_width": 2,
+          "size_bits": 8192,
+          "initialization_file": null
+        },
+        {
+          "name": "altsyncram:plane[7].ram|altsyncram_ves1:auto_generated|ALTSYNCRAM",
+          "type": "AUTO",
+          "port_depth": 4096,
+          "port_width": 2,
+          "size_bits": 8192,
+          "initialization_file": null
+        }
+      ]
+    },
+    "mister": {
+      "build_directory": "mister-runtime-font-v4",
+      "resources": {
+        "ALM": 21893,
+        "memory_blocks": 83
+      },
+      "profile": {
+        "CPU_MHz": 8,
+        "cache_KiB": 8,
+        "VDU_MHz": 48,
+        "SDRAM_MHz": 48,
+        "seed": 7
+      },
+      "all_current_compiled_inputs_verified": 192,
+      "gate": {
+        "TIMING_PASSED": "1"
+      },
+      "RBF_sha256": "a664cab6f3d36cf740ac62c95dde00ca2fef7a8c3a47843450933a35f7e1843b",
+      "RBF_local_only": true,
+      "reports_sha256": {
+        "PC1512.fit.summary": "dcae3898682321db373b030c0f0abb10fba6141cfc18dd28ab7ee78e8c58cb49",
+        "PC1512.fit.rpt": "cf642a12a0d86d150493e36947c320d5114321d2524e0b08498253307e53ab4a",
+        "map.log": "ce068eacb96c76f1bc82603ddfc519c24335a50c60979b63f36477afc1c6b777",
+        "fit.log": "670f2ee27b96b673a96c126ab02fe7a8fe698bf49bedb64e11d79f8ded5592ca",
+        "sta.log": "7a851d29ef271cf2790ba5fd56207a65420de4e7d92e974ec006ce8d1cab27ae",
+        "asm.log": "dd2c263703f9b6dd90e8cd8bcc5253687d4d9d3ebb16cb8c67df7bb78fa666d5",
+        "prepared.json": "556089062e967ad41b9a35804bd13f522cab07d0d6eb7c76222c23d78f14c5ff",
+        "build-result.json": "3ce160628076418670828c4c7e8768227ac0c3eab65914ce5f9ccdac5fb4027e",
+        "timing-gate.txt": "3bd299cea1e679f5e0069a0d52e71b5112769ddfba6c87f865321588a2632889",
+        "timing-summary.txt": "769a51ba82c4e41eac0c7d178855b86f1bd4a499e7db867f1ed79a0d9c176545",
+        "PC1512.map.rpt": "13186da386e12ec0ff3c0e5d00ef8e32023dcedce5bdf092835f8145d1592741"
+      },
+      "timing_summary": [
+        "CORNER 0 7_slow_1100mv_100c",
+        "setup 0.376",
+        "hold 0.185",
+        "recovery 3.734",
+        "removal 1.044",
+        "CORNER 1 7_slow_1100mv_-40c",
+        "setup 0.137",
+        "hold 0.098",
+        "recovery 3.916",
+        "removal 0.988",
+        "CORNER 2 MIN_fast_1100mv_100c",
+        "setup 3.053",
+        "hold 0.041",
+        "recovery 4.965",
+        "removal 0.497",
+        "CORNER 3 MIN_fast_1100mv_-40c",
+        "setup 3.593",
+        "hold 0.022",
+        "recovery 5.254",
+        "removal 0.423"
+      ],
+      "mapped_font_RAM": [
+        {
+          "name": "altsyncram:plane[0].ram|altsyncram_fl22:auto_generated|ALTSYNCRAM",
+          "type": "AUTO",
+          "port_depth": 4096,
+          "port_width": 2,
+          "size_bits": 8192,
+          "initialization_file": null
+        },
+        {
+          "name": "altsyncram:plane[1].ram|altsyncram_fl22:auto_generated|ALTSYNCRAM",
+          "type": "AUTO",
+          "port_depth": 4096,
+          "port_width": 2,
+          "size_bits": 8192,
+          "initialization_file": null
+        },
+        {
+          "name": "altsyncram:plane[2].ram|altsyncram_fl22:auto_generated|ALTSYNCRAM",
+          "type": "AUTO",
+          "port_depth": 4096,
+          "port_width": 2,
+          "size_bits": 8192,
+          "initialization_file": null
+        },
+        {
+          "name": "altsyncram:plane[3].ram|altsyncram_fl22:auto_generated|ALTSYNCRAM",
+          "type": "AUTO",
+          "port_depth": 4096,
+          "port_width": 2,
+          "size_bits": 8192,
+          "initialization_file": null
+        },
+        {
+          "name": "altsyncram:plane[4].ram|altsyncram_fl22:auto_generated|ALTSYNCRAM",
+          "type": "AUTO",
+          "port_depth": 4096,
+          "port_width": 2,
+          "size_bits": 8192,
+          "initialization_file": null
+        },
+        {
+          "name": "altsyncram:plane[5].ram|altsyncram_fl22:auto_generated|ALTSYNCRAM",
+          "type": "AUTO",
+          "port_depth": 4096,
+          "port_width": 2,
+          "size_bits": 8192,
+          "initialization_file": null
+        },
+        {
+          "name": "altsyncram:plane[6].ram|altsyncram_fl22:auto_generated|ALTSYNCRAM",
+          "type": "AUTO",
+          "port_depth": 4096,
+          "port_width": 2,
+          "size_bits": 8192,
+          "initialization_file": null
+        },
+        {
+          "name": "altsyncram:plane[7].ram|altsyncram_fl22:auto_generated|ALTSYNCRAM",
+          "type": "AUTO",
+          "port_depth": 4096,
+          "port_width": 2,
+          "size_bits": 8192,
+          "initialization_file": null
+        }
+      ]
+    }
+  },
+  "tests": {
+    "runtime-font-external": {
+      "result": {
+        "passed": true,
+        "corrupt_write_detected": false,
+        "steps": [
+          {
+            "name": "verilate",
+            "exit_code": 0
+          },
+          {
+            "name": "compile",
+            "exit_code": 0
+          },
+          {
+            "name": "run",
+            "exit_code": 0
+          }
+        ],
+        "source_sha256": "00a3655e5e6b5b5817394c78427848fbf74b4608f48bba4fc9e1183b259d8f34",
+        "font_data_in_executable": false,
+        "external_input_used": true,
+        "board_programmed": false
+      },
+      "result_sha256": "ec9a636dbe0b78dd23973326ca63115af41a7f9f7af51b6c08d9ad92d344c93c",
+      "run_log_sha256": "f3632bea2519e9aac3db418b6c2293612f9e69a823cb10813834d5cadffd6446",
+      "asset_id": "firmware-metadata-chargen-40045",
+      "asset_sha256": "096b603d33160dfadbddfa0e32dcaf33b57b6aea98ee9fc8effa0e59723e57bb"
+    },
+    "portable-corruption-control": {
+      "result": {
+        "passed": true,
+        "corrupt_write_detected": true,
+        "steps": [
+          {
+            "name": "verilate",
+            "exit_code": 0
+          },
+          {
+            "name": "compile",
+            "exit_code": 0
+          },
+          {
+            "name": "run",
+            "exit_code": 1
+          }
+        ],
+        "source_sha256": "0afa57f73844645759463844ea0433ac88544678dfdd3b98e408dca53fbe2975",
+        "font_data_in_executable": false,
+        "external_input_used": false,
+        "board_programmed": false
+      },
+      "result_sha256": "14450dc4a12c253e0bdc954e1f9648d1c41cbdcd632d3cfee5548f16859db872",
+      "run_log_sha256": "fbe8691a8ab86cda9f180d3eb3b1defdc5d3ac9e152a87375cd4dc29fee172ec"
+    },
+    "sidi-common": {
+      "result": {
+        "suite": "sidi-common",
+        "passed": true,
+        "steps": [
+          {
+            "name": "verilate",
+            "exit_code": 0
+          },
+          {
+            "name": "compile",
+            "exit_code": 0
+          },
+          {
+            "name": "run",
+            "exit_code": 0
+          }
+        ],
+        "ARM_firmware_executed": false,
+        "proprietary_data_bundled": false,
+        "physical_tested": false
+      },
+      "result_sha256": "68b3efb6e18c479f483501b7ae7be7c75001c2c08bcbcf274ae2c6a37fcda3af",
+      "run_log_sha256": "afae55087cac871e9e79bac49a91affb7d615501b9ddc2d4f4d4753e149bf200"
+    },
+    "sidi-immediate-BIOS-font": {
+      "result": {
+        "suite": "sidi-font",
+        "passed": true,
+        "steps": [
+          {
+            "name": "verilate",
+            "exit_code": 0
+          },
+          {
+            "name": "compile",
+            "exit_code": 0
+          },
+          {
+            "name": "run",
+            "exit_code": 0
+          }
+        ],
+        "ARM_firmware_executed": false,
+        "proprietary_data_bundled": false,
+        "physical_tested": false
+      },
+      "result_sha256": "dd290b62e2d9d5af9c45362fe1327f4f75a391741d7b0d7ce5a10b0413833ef1",
+      "run_log_sha256": "5bf3f98ce1f2643de2a04095846164d4bffdbd58f7f7116b30e7a724d9257175"
+    },
+    "mister-common": {
+      "result": {
+        "suite": "mister-common",
+        "passed": true,
+        "steps": [
+          {
+            "name": "compile",
+            "exit_code": 0
+          },
+          {
+            "name": "run",
+            "exit_code": 0
+          }
+        ],
+        "ARM_firmware_executed": false,
+        "proprietary_data_bundled": false,
+        "physical_tested": false
+      },
+      "result_sha256": "dbbec9e32b3a7a9a58fd629bfddfdcacca50ec74bcb5b4d07db2ab6444cfae9b",
+      "run_log_sha256": "8abf40e843ece6d856639e23ea877fed742a08b430d9e39876e077b9c44b8214"
+    },
+    "vendor-Cyclone-IV": {
+      "result": {
+        "passed": true,
+        "extra_cycle_negative_detected": false,
+        "target": "Cyclone IV E",
+        "model_sha256": "afe5d0b8ac811f817d6431936ae7c3b4d2429d62d20fc055ba0e7d329e866afb",
+        "vendor_model_is_external_not_redistributed": true,
+        "physical_tested": false,
+        "steps": [
+          {
+            "step": "compile",
+            "exit_code": 0
+          },
+          {
+            "step": "run",
+            "exit_code": 0
+          }
+        ]
+      },
+      "result_sha256": "8893fbc39fe0cbc9c1a437f64ccc57c50f47e976be450119c1104a6e0355dca2",
+      "run_log_sha256": "957b277c23330451a1e40d0f17206577250db99964f575cfdb07e09b2a2a14a1"
+    },
+    "vendor-Cyclone-V": {
+      "result": {
+        "passed": true,
+        "extra_cycle_negative_detected": false,
+        "target": "Cyclone V",
+        "model_sha256": "afe5d0b8ac811f817d6431936ae7c3b4d2429d62d20fc055ba0e7d329e866afb",
+        "vendor_model_is_external_not_redistributed": true,
+        "physical_tested": false,
+        "steps": [
+          {
+            "step": "compile",
+            "exit_code": 0
+          },
+          {
+            "step": "run",
+            "exit_code": 0
+          }
+        ]
+      },
+      "result_sha256": "996567f968201dd8d173dcf8490d47f4c4edf20a0e6c96fe482e445e8665df4f",
+      "run_log_sha256": "957b277c23330451a1e40d0f17206577250db99964f575cfdb07e09b2a2a14a1"
+    },
+    "vendor-extra-cycle-control": {
+      "result": {
+        "passed": true,
+        "extra_cycle_negative_detected": true,
+        "target": "Cyclone IV E",
+        "model_sha256": "afe5d0b8ac811f817d6431936ae7c3b4d2429d62d20fc055ba0e7d329e866afb",
+        "vendor_model_is_external_not_redistributed": true,
+        "physical_tested": false,
+        "steps": [
+          {
+            "step": "compile",
+            "exit_code": 0
+          },
+          {
+            "step": "run",
+            "exit_code": 1
+          }
+        ]
+      },
+      "result_sha256": "345dde649b989638fccf6773842afd61813d1113d112c07893c02a0e6e93b21e",
+      "run_log_sha256": "cc798d24e13e50a68488f4e39cfafb77ff2ad9ce147c90efff7bbf7f31a62621"
+    },
+    "source-preparer": {
+      "passed": true,
+      "cases": 3,
+      "original_font_required": false
+    }
+  },
+  "rejected_intermediates": [
+    {
+      "variant": "sidi-v3 byte-banked",
+      "fit_LE": 21133,
+      "M9K": 58,
+      "worst_new_glyph_setup_ns": -0.192,
+      "RBF_generated": false
+    },
+    {
+      "variant": "sidi immediate BIOS-font shared counter",
+      "passed": false,
+      "fix": "Separate the font byte counter and allow BRAM font traffic during BIOS SDRAM readback"
+    }
+  ]
+}

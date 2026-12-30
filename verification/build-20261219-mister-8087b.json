@@ -1,0 +1,63 @@
+{
+ "schema": "palimPC1512-build-record-v1",
+ "date": "2026-12-19",
+ "tool": "Intel Quartus Prime Lite 21.1",
+ "change": "MiSTer only: vendor/palim8087 moved from fd38660 to 15bd67f of the unmerged branch research/fpatan-pc64-general-20261206 (Palimbit/palim8087#10). The 8087 pin sampler now completes a CPU cycle that took wait states: the 8086 holds S2-S0 passive only in the low half of the last T3/Tw, and the sampler looked for the passive status only before the falling CPU clock edge, so it missed the completion, lost track of the queue on the first fetch after reset and ignored every ESC instruction. The same revision serves FPATAN from the logarithm unit (palim8087_fpatan_serial.sv removed); the parameter profile is unchanged. Socket wiring and OSD unchanged from build-20261218-mister-8087.json.",
+ "commit": "the commit that adds this record, on feature/mister-8087 after d3596ac",
+ "physical_tested": false,
+ "board_observation_before": "Build a04b00bd (palim8087 fd38660) on the MiSTer: P87CHECK FAIL 1 with 8087: Yes and with 8087: No; DOS ran normally. The new socket bench reproduces it: with fd38660 the 8087 makes no bus cycle and the control word keeps A55Ah.",
+ "builds": {
+  "mister": {
+   "seed": 7,
+   "area": "34,198 ALM",
+   "registers": 33787,
+   "memory": "99 / 553 RAM blocks (M10K), 678,459 bits",
+   "dsp_blocks": "41 / 112",
+   "timing_summary_min": {
+    "setup": 0.397,
+    "hold": 0.079
+   },
+   "corners": {
+    "slow_100c": {
+     "setup": 0.468,
+     "hold": 0.251
+    },
+    "slow_-40c": {
+     "setup": 0.397,
+     "hold": 0.13
+    },
+    "fast_100c": {
+     "setup": 3.201,
+     "hold": 0.099
+    },
+    "fast_-40c": {
+     "setup": 3.525,
+     "hold": 0.079
+    }
+   },
+   "worst_setup_paths": "ascal HDMI scaler",
+   "rbf_sha256": "c10e68a48d81baf2d9a953196e8282eff9fd4839a8f8be81424625f22941924e",
+   "readme_sha256": "14fa63ed6846dda2e838fb8c05fd5959a3675c42d65240102ed4f48e3affa8fb",
+   "notes": [
+    "build-20261218-mister-8087.json (fd38660, seed 7) had 35,071 ALM and 33,810 registers; the FPATAN merge saves about 870 ALM."
+   ]
+  },
+  "sidi": {
+   "rebuilt": false,
+   "notes": [
+    "No SiDi input changed: prepare.py --verify-only sidi checks the same 129 files and hashes. The SiDi build compiles no 8087 file."
+   ]
+  }
+ },
+ "simulations": {
+  "test_ndp_socket": "passed, five cases: zero-wait memory with the 8087 fitted (4 8087 read and 13 write cycles) and empty; the machine's CPU bus adapter (pc1512_posted_cpu_bus48) with a 6-clock memory port and wait states, direct READY path on and off, FNINIT and FNSTCW without WAIT store 03FFh to an odd address and the CPU reads it back (2 8087 write cycles); the same with the socket empty leaves A55Ah and makes no 8087 bus cycle.",
+  "bridge_bench_with_fd38660": "fails as on the board: control word A55Ah, no 8087 bus cycle",
+  "test_prepare": "passed",
+  "check_release": "passed",
+  "prepare_verify_only": "sidi (129 files) and mister (268 files) passed"
+ },
+ "lint": "both boards passed, Verilator 5.050, no open inputs",
+ "open": [
+  "Not run on a board yet. The bench does not include the SDRAM controller, DMA or refresh."
+ ]
+}

@@ -1,0 +1,100 @@
+{
+ "schema": "palimPC1512-build-record-v1",
+ "date": "2026-11-20",
+ "tool": "Intel Quartus Prime Lite 21.1",
+ "manifest_sha256": "0aad7e1a4dde35ee5949b2d7ee15467476ecd6ee1495cb39e9f074fc045eaa14",
+ "components": {
+  "palim8086": "18b09227be3a554de836d61b6a48623d28aade1e",
+  "palimDriveSound": "888947e4c057fa859c5ac4d256bcee538cc9d34a",
+  "palimEMS": "dd698d738c250d0c34bc19b1df06c6d65654c2e4",
+  "palimPCPeripherals": "8d783d29f3d9e10c5f4d6766efddb1ddb51481df",
+  "palimXT-HDC": "a7123ab012e678889c22a41b7ff05c6b33d29784"
+ },
+ "sidi": {
+  "device": "EP4CE22F17C8",
+  "seed": 2,
+  "load_verify": false,
+  "logic_elements": 20770,
+  "logic_elements_available": 22320,
+  "registers": 5897,
+  "memory_bits": 349322,
+  "timing_passed": true,
+  "worst_setup_ns": {
+   "slow_85c": 0.038,
+   "slow_0c": 0.55,
+   "fast_0c": 1.167
+  },
+  "worst_hold_ns": {
+   "slow_85c": 0.433,
+   "slow_0c": 0.383,
+   "fast_0c": 0.153
+  },
+  "spi_miso_exception": {
+   "pin_delay_ns": 5.505,
+   "limit_ns": 5.6,
+   "SAM7S_worst_case_closed": false
+  },
+  "rbf_sha256": "61fedae7aff94dd25061911596b1317662443bc53238e4ccd375f1d6b11e4a69",
+  "fit_summary_sha256": "7c6e52bed9023ecf9dbf6ebffff271d5a5a1b67b80468db8b1d48f84470a4d88",
+  "timing_summary_sha256": "750ab919cd788c258f9a8f6bab32c6ffaf71381d4b9d2fdb667575556d2b6519",
+  "seed_trials_same_sources": {
+   "3": -0.043,
+   "4": -0.235,
+   "2": 0.038
+  },
+  "seed_note": "Worst slow-corner setup slack in ns, with the shared floppy controller. Seed 3, which passed before the change, misses by 0.043 ns in the read from the character RAM to the pixel register; seed 2 passes. The margin depends on placement, not on the floppy controller."
+ },
+ "mister": {
+  "device": "5CSEBA6U23I7",
+  "seed": 7,
+  "load_verify": true,
+  "ALMs": 21799,
+  "ALMs_available": 41910,
+  "registers": 24380,
+  "RAM_blocks": 83,
+  "timing_passed": true,
+  "worst_setup_ns": {
+   "slow_100c": 0.445,
+   "slow_-40c": 0.118
+  },
+  "worst_hold_ns_minimum": 0.022,
+  "rbf_sha256": "a587a12ac62a7dcf753361c0152d213454f45cb595ae9ac01794e5de92f212d5",
+  "fit_summary_sha256": "5fd364f9517a0203705a8cc350ba5fd7d8b4a1731bb1cfb28cec4c2917c846cf",
+  "timing_summary_sha256": "e9f2c5430ddeb04ba4b7aeea24f379c07f8d882dccee434d567c4ec904b376a8"
+ },
+ "previous_record": {
+  "date": "2026-11-14",
+  "sidi_logic_elements": 21131,
+  "sidi_worst_setup_ns": 0.03,
+  "mister_ALMs": 21893,
+  "source": "verification/runtime-font-validation.json"
+ },
+ "load_verify_saving": {
+  "sidi_logic_elements_with": 21171,
+  "sidi_logic_elements_without": 20784,
+  "note": "Same sources and seed 7, before the RAM range was rewritten as bit tests."
+ },
+ "simulations": [
+  "test_prepare",
+  "test_runtime_font (with and without LOAD_VERIFY, and the corrupt-write control in both)",
+  "test_font_hosts sidi-font and sidi-common (with and without LOAD_VERIFY)",
+  "test_font_hosts mister-common",
+  "boot_mister --warm on the MiSTer machine model: MS-DOS boots and lists the disk (verification/boot-simulation-20261120.json)"
+ ],
+ "not_done": [
+  "Not loaded on a SiDi or a MiSTer board",
+  "The bitstreams are local files and are not part of the repository"
+ ],
+ "before_shared_floppy_controller": {
+  "sidi_logic_elements": 20846,
+  "sidi_seed": 3,
+  "sidi_worst_setup_ns": 0.086,
+  "mister_ALMs": 21846,
+  "core_revision": "e40c8a9",
+  "note": "Same day, with the floppy controller of this repository, before it was replaced by the shared one."
+ },
+ "changes_since_e40c8a9": [
+  "floppy controller taken from palimPCPeripherals (palim_fdc765); rtl/pc1512_fdc765.sv removed",
+  "SiDi fitter seed 3 -> 2"
+ ]
+}

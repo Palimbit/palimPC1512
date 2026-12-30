@@ -1,0 +1,33 @@
+{
+ "schema": "palimPC1512-build-record-v1",
+ "date": "2026-12-15",
+ "tool": "Intel Quartus Prime Lite 21.1",
+ "change": "MiSTer sound cards: Sound Blaster 2.0 (palimSoundBlasterPro2 482bbe5 sb_card_mcu PRO2=0, JT8051 f64dbe2) and AdLib on one JTOPL2, DSP image load, MPU-401 hook tied off; DSP microcontroller multicycle constraints",
+ "commit": "4ef6874",
+ "physical_tested": false,
+ "builds": {
+  "mister": {
+   "seed": 7,
+   "area": "24,600 ALM",
+   "memory": "97 / 553 RAM blocks",
+   "dsp_blocks": "41 / 112",
+   "timing_summary_min": {
+    "setup": 0.231,
+    "hold": 0.017
+   },
+   "rbf_sha256": "3342c4988ae733ce5afe6d116e495b30ea6c9b5b900a0f5cddc62b47aa27fc11",
+   "readme_sha256": "ba5b46adf3c9f834759856a2af94374a75c9f0d407f46d2e7bdcac899dcebc20",
+   "notes": [
+    "The first fit of b1cecfc (seed 7, 25,308 ALM) missed setup by 4.795 ns on JT8051 to its internal RAM; 4ef6874 adds the 12 MHz enable multicycle constraints.",
+    "One synthesis run of 4ef6874 stopped with the Quartus internal error opt_arm_carry.cpp line 500; the same sources synthesized in a new folder."
+   ]
+  }
+ },
+ "sidi": "not rebuilt: its compiled sources differ only in pc1512_about.vh, which gains a macro the SiDi menu does not use; lint passes",
+ "simulations": {
+  "mister-common": "passed",
+  "sidi-common": "passed",
+  "test_mister_sound": "passed, 28 checks, test program not DSP firmware"
+ },
+ "lint": "both boards passed, Verilator 5.050"
+}

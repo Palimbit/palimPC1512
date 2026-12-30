@@ -1,0 +1,29 @@
+{
+  "source_project": "PC1640 FPGA",
+  "reference_revision": "41907a12645d3371a3fc2174c6baac02a0a3463f",
+  "adapted_in_PC1512_development_revision": "b7d190ecf20e9b65752dd99c3663aff22b228244",
+  "authorship": "PC1640 and PC1512 FPGA contributors; per-file notices retained",
+  "scope": "MiSTer host/loader/storage/input/SDRAM board infrastructure, not excluded CPU sources",
+  "exported_adaptations": {
+    "pc1512_mister_loader.sv": {
+      "compiled_sha256": "eedb267fddfbb658d3420839a84172cb357bbe4094052ec11c73a2c9fa3335e3",
+      "source": "boards/mister/source/pc1512_mister_loader.sv"
+    },
+    "pc1512_mister_disk.sv": {
+      "compiled_sha256": "4ed73a332e08959ed4b97df29c65389201fa6b361752482783cbde87deb8144d",
+      "source": "boards/mister/source/pc1512_mister_disk.sv"
+    },
+    "pc1512_mister_inputs.sv": {
+      "compiled_sha256": "2c9b025a2e685b1a0d54add3d1c8880ff055e418668ea1d762b38cac457cb3f9",
+      "source": "boards/mister/source/pc1512_mister_inputs.sv"
+    },
+    "pc1512_mister_startup.sv": {
+      "compiled_sha256": "842ac158d3b816e2e0bc3628278f7c3ef3afa798b93a683814289ecaff07d3e4",
+      "source": "boards/mister/source/pc1512_mister_startup.sv"
+    },
+    "pc1512_mister_sdram_phy.sv": {
+      "compiled_sha256": "96e87797a1cc079ec864038380ec7a122f49f931c44288127826fb7ec740e65c",
+      "source": "boards/mister/source/pc1512_mister_sdram_phy.sv"
+    }
+  }
+}

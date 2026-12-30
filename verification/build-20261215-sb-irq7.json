@@ -1,0 +1,32 @@
+{
+ "schema": "palimPC1512-build-record-v1",
+ "date": "2026-12-15",
+ "tool": "Intel Quartus Prime Lite 21.1",
+ "change": "Sound Blaster IRQ menu 7, 5, 3 (IRQ 7 default); SB DMA fixed on channel 1, menu entry removed, MiSTer status bit 37 reserved; the card can no longer raise DRQ 3, which belongs to the hard disk controller",
+ "commit": "4988e65",
+ "physical_tested": false,
+ "builds": {
+  "mister": {
+   "seed": 1,
+   "area": "24,794 ALM",
+   "memory": "97 / 553 RAM blocks",
+   "dsp_blocks": "41 / 112",
+   "timing_summary_min": {
+    "setup": 0.341,
+    "hold": 0.019
+   },
+   "rbf_sha256": "ecc9237e62b04a25652f9ee89937b030767893f1e1ba66e790e9b955353bb506",
+   "readme_sha256": "dfcdbee9642ed59f90025c3367bcb76ecd8a1161ab3697afa9f4858353d5c894",
+   "notes": [
+    "A first seed 1 run stopped in synthesis with Quartus out of memory while other fits were running; the rerun in a new folder passed."
+   ]
+  }
+ },
+ "sidi": "not rebuilt: no SiDi source changed",
+ "simulations": {
+  "mister-common": "passed",
+  "sidi-common": "passed",
+  "test_mister_sound": "passed, 44 checks with PC1512_MPU401; a mutant that drives DRQ 3 fails it"
+ },
+ "lint": "both boards passed, Verilator 5.050, MiSTer with PC1512_MPU401"
+}

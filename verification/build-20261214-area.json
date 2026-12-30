@@ -1,0 +1,58 @@
+{
+ "schema": "palimPC1512-build-record-v1",
+ "date": "2026-12-14",
+ "tool": "Intel Quartus Prime Lite 21.1",
+ "change": "Line buffer pc1512_video_uniform with four line slots instead of eight; constraint files count three-bit pointers and four tags",
+ "baseline": "build-20261212-xthdc.json (SiDi seed 10: 19657 LE, 58 M9K; MiSTer seed 7: 22607 ALM, 102 RAM blocks)",
+ "line_buffer": {
+  "sidi": {"logic_elements": 192, "memory_bits": 73728, "M9K": 9, "before": {"logic_elements": 216, "memory_bits": 147456, "M9K": 18}},
+  "mister": {"ALMs_needed": 83.8, "memory_bits": 77824, "M10K": 10}
+ },
+ "sidi": {
+  "device": "EP4CE22F17C8",
+  "seed_in_repository": 10,
+  "seeds": {
+   "1": {"logic_elements": 19654, "M9K": 49, "timing_passed": true,
+         "worst_setup_ns": {"slow_85c": 0.086, "slow_0c": 0.550, "fast_0c": 1.167},
+         "worst_hold_ns": {"slow_85c": 0.414, "slow_0c": 0.396, "fast_0c": 0.147},
+         "rbf_sha256": "6ed852b79a9619800eb5a8355b9c86a1c56458457f10b0a99b438fb0c2f6d5a1"},
+   "3": {"logic_elements": 19619, "M9K": 49, "timing_passed": false,
+         "worst_setup_ns": {"slow_85c": -0.484, "slow_0c": 0.244, "fast_0c": 1.167},
+         "worst_hold_ns": {"slow_85c": 0.225, "slow_0c": 0.341, "fast_0c": 0.060},
+         "failing_path": "half-cycle path from the character RAM to pixel_irgb of the raster, as in earlier trials"},
+   "7": {"logic_elements": 19660, "M9K": 49, "timing_passed": true,
+         "worst_setup_ns": {"slow_85c": 0.061, "slow_0c": 0.550, "fast_0c": 1.167},
+         "worst_hold_ns": {"slow_85c": 0.417, "slow_0c": 0.387, "fast_0c": 0.149},
+         "rbf_sha256": "2f798805be9db467b4485e4cc753c9c89628a48cc53d17dbc123e3eca035dae7"},
+   "10": {"logic_elements": 19640, "M9K": 49, "timing_passed": true,
+          "worst_setup_ns": {"slow_85c": 0.065, "slow_0c": 0.550, "fast_0c": 1.167},
+          "worst_hold_ns": {"slow_85c": 0.403, "slow_0c": 0.383, "fast_0c": 0.136},
+          "rbf_sha256": "7fe97f6e3839db4405342f4542f057fc5e83c07db82bd3376752523504576680"}
+  },
+  "areas_LE_seed_10": {"palim8086_isolated (compact execution unit)": 6043, "jtopl2": 1362, "pc1512_video_uniform": 192},
+  "spi_miso_exception": "applied by the timing script; SAM7S_worst_case_closed false as before"
+ },
+ "opl2_trials_sidi": {
+  "note": "Seed 10, same sources as the seed-10 build above.",
+  "hierarchy_area": "CYCLONEII_OPTIMIZATION_TECHNIQUE AREA (and OPTIMIZATION_TECHNIQUE, and an altera_attribute on the AdLib module) on the jtopl2 instance, with several target forms: synthesis is identical to no assignment (jtopl2 1222 LE after synthesis, 1362 after fit). A SPEED instance assignment changes nothing either: Quartus 21.1 does not apply this option per hierarchy on Cyclone IV E. The global AREA setting gives jtopl2 1170 LE and 381 LE less in total after synthesis; it is not applied here.",
+  "hierarchy_area_without_shift_register_ram": {"jtopl2_logic_elements": 2543, "jtopl2_M9K": 2, "total_logic_elements": 20776, "total_M9K": 43, "worst_setup_slow_85c_ns": -0.141, "timing_passed": false},
+  "decision": "No OPL2 assignment: the AREA assignment has no effect and turning shift-register recognition off costs 1181 LE for 6 M9K"
+ },
+ "mister": {
+  "device": "5CSEBA6U23I7",
+  "seed": 7,
+  "ALMs": 22204,
+  "RAM_blocks": 93,
+  "block_memory_bits": 637371,
+  "timing_passed": true,
+  "worst_setup_ns": {"slow_100c": 0.658, "slow_-40c": 0.478, "fast_100c": 3.413, "fast_-40c": 3.711},
+  "worst_hold_ns": {"slow_100c": 0.250, "slow_-40c": 0.126, "fast_100c": 0.093, "fast_-40c": 0.075},
+  "rbf_sha256": "78b123599e8fd8c20e3d7e66601be244a334cba353df1a81cf76df439b6115a1"
+ },
+ "checks": {
+  "lint": "tools/check_lint.py, both boards, passed",
+  "simulations": ["test_sidi_video (with two buffers at pixel clocks 0.05 % fast and slow: blank repeats 2 and skips 2, no overflow or underflow)", "test_mister_analog", "test_prepare"]
+ },
+ "physical_tested": false,
+ "publication_authorized": false
+}

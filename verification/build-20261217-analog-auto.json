@@ -1,0 +1,50 @@
+{
+ "schema": "palimPC1512-build-record-v1",
+ "date": "2026-12-17",
+ "tool": "Intel Quartus Prime Lite 21.1",
+ "change": "Analog output menu option removed on both boards (owner decision 2026-12-17): the line rate always follows the framework, scandoubler_disable from mist.ini on SiDi and forced_scandoubler from MiSTer.ini on MiSTer. Status bits 25:24 reserved and not read; pc1512_analog_mode removed. The Video page is gone: Audio is page 3 and About page 4 on both boards. SiDi menu string 949 bytes.",
+ "commit": "the commit that adds this record, on feature/analog-auto from main 6f49a2a",
+ "physical_tested": false,
+ "builds": {
+  "sidi": {
+   "seed": 1,
+   "area": "19,764 LE",
+   "memory": "49 / 66 M9K",
+   "core_setup_excl_SPI_DO": 0.233,
+   "core_hold_excl_SPI_DO": 0.149,
+   "timing_summary_min": {
+    "setup": 0.086,
+    "hold": 0.149
+   },
+   "rbf_sha256": "d5bcab758e7e0c26b8ede4cfb28663b4a3d2ab26c06ec5a14408fbd7c0235091",
+   "readme_sha256": "924182656c7ea4480bc11760a8ca8c9668d8dfca21264012f4b00cefa9ed23ab",
+   "notes": [
+    "The 0.086 ns setup is the SPI_DO output path; the main 6f49a2a build with the same seed had 19,765 LE and 0.092 ns."
+   ]
+  },
+  "mister": {
+   "seed": 7,
+   "area": "25,578 ALM",
+   "memory": "97 / 553 RAM blocks",
+   "dsp_blocks": "41 / 112",
+   "timing_summary_min": {
+    "setup": 0.441,
+    "hold": 0.021
+   },
+   "rbf_sha256": "e3742177fb5213d8add56e60e3a0043c8f68f74d34794bb6281c6a2e62627025",
+   "readme_sha256": "6e1362c1f8c44f98b07ee869cfa7dbf36a26ae13bdf772a523bc3b300066cf81",
+   "notes": [
+    "The main 6f49a2a build with the same seed had 25,016 ALM, setup 0.103 ns, hold 0.055 ns; the ALM count varies with placement, the change removes logic."
+   ]
+  }
+ },
+ "simulations": {
+  "mister-analog": "passed: forced_scandoubler 0 gives 15.7 kHz (1824-clock line, 200 lines), 1 gives 31.5 kHz (912-clock line, 400 lines), both directions, picture and pixel enable checked",
+  "mister-common": "passed; bits 25:24 at every value cause no restart and change no setting",
+  "sidi-common": "passed, 147,654 checks; menu without the Video page (949 bytes), About on page 4, scandoubler_disable equals the firmware flag for every value of bits 25:24 with bits 31:28 set, no guest reset",
+  "sidi-font": "passed",
+  "test_mister_sound": "passed, 44 checks with PC1512_MPU401",
+  "prepare_verify_only": "sidi (132 files) and mister (215 files) passed"
+ },
+ "lint": "both boards passed, Verilator 5.050, no open inputs"
+}

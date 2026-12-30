@@ -1,0 +1,33 @@
+{
+ "schema": "palimPC1512-build-record-v1",
+ "date": "2026-12-15",
+ "tool": "Intel Quartus Prime Lite 21.1",
+ "change": "MPU-401 fitted on MiSTer: palim_mpu401_uart of palimPCPeripherals c5fe222 (second checkout) at 330h, IRQ 3, MIDI on the MiSTer UART; Sound card menu order AdLib, None, Sound Blaster",
+ "commit": "206a880",
+ "physical_tested": false,
+ "builds": {
+  "mister": {
+   "seed": 1,
+   "area": "24,927 ALM",
+   "memory": "97 / 553 RAM blocks",
+   "dsp_blocks": "41 / 112",
+   "timing_summary_min": {
+    "setup": 0.339,
+    "hold": 0.043
+   },
+   "rbf_sha256": "292b5868244ed646d39e53a1def4cfab5c3418b48307c52181ede1e02ddbc32b",
+   "readme_sha256": "e1b4b86944e2e19fb0f7f03c501ab8078bd5ab087a0622874986003f1f14535b",
+   "notes": [
+    "Seed 7: 24,943 ALM, setup 0.335 ns, hold -0.032 ns (fast -40 C) on manager run_enable to the CPU clock domain, an existing path; no RBF.",
+    "Seed 3 stopped in synthesis with the Quartus internal error opt_op_add.cpp line 10225."
+   ]
+  }
+ },
+ "sidi": "not rebuilt: its compiled sources differ only in pc1512_about.vh, whose new macro the SiDi does not use; lint and sidi-common pass",
+ "simulations": {
+  "mister-common": "passed",
+  "sidi-common": "passed",
+  "test_mister_sound": "passed, 40 checks with PC1512_MPU401"
+ },
+ "lint": "both boards passed, Verilator 5.050, MiSTer with PC1512_MPU401"
+}

@@ -1,0 +1,25 @@
+{
+  "schema": "pc1512-accepted-spi-miso-exception-v1",
+  "id": "pc1512-sam7s-miso-20261113",
+  "accepted_date": "2026-11-13",
+  "authorization": "Owner's pasted SPI exception task, 13 November 2026",
+  "justification": "The existing direct-SCK IOE path exceeds the SAM7S worst-case MISO setup budget. Retain this signed shortfall as information and enforce a 5.600 ns physical regression ceiling at every corner, zero falling-edge hold, and all other timing checks. No SAM7S worst-case closure is claimed.",
+  "documentation": "docs/sidi-spi-miso-exception.md",
+  "pin_delay_limit_ns": 5.6,
+  "SAM7S_informational_budget_ns": 4.13,
+  "SAM7S_setup_ns": 36.916667,
+  "PCB_allowance_ns": 0.6,
+  "PCB_allowance_status": "assumption, not measured on this board",
+  "clock_uncertainty_allowance_ns": 0.02,
+  "SPI_period_ns": 41.666667,
+  "MISO_hold_min_ns": 0.0,
+  "require_IOE_register": true,
+  "require_direct_SCK_branch": true,
+  "worst_case_SAM7S_closed": false,
+  "sources": {
+    "firmware_revision": "96a5bf2d551d2dec14057cc45f592be8e6a76dd9",
+    "firmware": "https://github.com/mist-devel/mist-firmware/blob/96a5bf2d551d2dec14057cc45f592be8e6a76dd9/hw/AT91SAM/spi.c",
+    "datasheet": "https://ww1.microchip.com/downloads/en/DeviceDoc/doc6175.pdf",
+    "datasheet_location": "6175M, section37.10.1, figure37-5 and table37-22, pages576-577"
+  }
+}

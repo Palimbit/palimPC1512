@@ -1,0 +1,38 @@
+{
+  "source_project": "PC1512 common diagnostic bank",
+  "files": [
+    {
+      "path": "sim/mist_host.hpp",
+      "source": "palimPC1512-dev/sim/mist_host.hpp",
+      "source_commit": "b3a6ea65a9717d9a29a1c5f064d1c28a51be1499",
+      "source_sha256": "526c0340217a5a2c1d3ea9f87b7c96d5f3a54a80a0ab13c8b9fc44a95c7cef84",
+      "license": "MIT",
+      "adapted_for": "runtime font validation and reset gating"
+    },
+    {
+      "path": "sim/sidi_manager_lab.sv",
+      "source": "palimPC1512-dev/sim/sidi_manager_lab.sv",
+      "source_commit": "b3a6ea65a9717d9a29a1c5f064d1c28a51be1499",
+      "source_sha256": "70c930d739e75361e3604d210ba4dd4d96ed107d286f9c5d509271dd0cd92267",
+      "license": "MIT",
+      "adapted_for": "runtime font validation and reset gating"
+    },
+    {
+      "path": "sim/sidi_manager_lab_test.cpp",
+      "source": "palimPC1512-dev/sim/sidi_manager_lab_test.cpp",
+      "source_commit": "b3a6ea65a9717d9a29a1c5f064d1c28a51be1499",
+      "source_sha256": "25007a7ff1fe32382172ad837c005b0d3569d0a5d3c01e3cd5a6ce3210957f02",
+      "license": "MIT",
+      "adapted_for": "runtime font validation and reset gating"
+    },
+    {
+      "path": "sim/pc1512_mister_host_tb.sv",
+      "source": "palimPC1512-dev/sim/pc1512_mister_host_tb.sv",
+      "source_commit": "b3a6ea65a9717d9a29a1c5f064d1c28a51be1499",
+      "source_sha256": "3c5375aa74f575f680cfd62ee15e0986f00558a502ae661324375940b6ff4b34",
+      "license": "MIT",
+      "adapted_for": "runtime font validation and reset gating"
+    }
+  ],
+  "ARM_firmware_executed_or_modified": false
+}

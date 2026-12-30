@@ -1,0 +1,65 @@
+{
+ "schema": "palimPC1512-build-record-v1",
+ "date": "2026-12-15",
+ "tool": "Intel Quartus Prime Lite 21.1",
+ "change": "The Sound Blaster DSP comes from palimSoundBlaster-dev 0aafc48 (vendor/palimSoundBlaster; sb_card_mcu, sb_card_bridge, sb_mcu_iram, sb_firmware_store) instead of the Pro 2 component; the instance drops the PRO2 parameter and five unused outputs. IRQ 7 default, DMA 1, MPU-401, menu, DSP loader and CRC check unchanged.",
+ "commit": "cfe7452",
+ "physical_tested": false,
+ "component": {
+  "palimSoundBlaster-dev": "0aafc484ce31f608f6e47d49c6978fd72703e785",
+  "files": {
+   "rtl/card/sb_card_mcu.sv": "GPL-3.0-or-later",
+   "rtl/card/sb_card_bridge.sv": "MIT",
+   "rtl/mcu/sb_mcu_iram.sv": "MIT",
+   "rtl/mcu/sb_firmware_store.sv": "MIT"
+  },
+  "not_compiled": "C/MS, OPL, analog chain and MiSTer endpoint of the component"
+ },
+ "builds": {
+  "mister": {
+   "seed": 1,
+   "area": "24,794 ALM",
+   "registers": 27186,
+   "memory": "97 / 553 RAM blocks",
+   "dsp_blocks": "41 / 112",
+   "worst_ns_by_corner": {
+    "slow_100c": {
+     "setup": 0.518,
+     "hold": 0.176
+    },
+    "slow_-40c": {
+     "setup": 0.341,
+     "hold": 0.168
+    },
+    "fast_100c": {
+     "setup": 3.264,
+     "hold": 0.037
+    },
+    "fast_-40c": {
+     "setup": 3.595,
+     "hold": 0.019
+    }
+   },
+   "timing_summary_min": {
+    "setup": 0.341,
+    "hold": 0.019
+   },
+   "rbf": "PC1512_sound_20261215c.rbf",
+   "rbf_sha256": "ecc9237e62b04a25652f9ee89937b030767893f1e1ba66e790e9b955353bb506",
+   "readme_sha256": "dfcdbee9642ed59f90025c3367bcb76ecd8a1161ab3697afa9f4858353d5c894",
+   "notes": [
+    "First seed tried.",
+    "The RBF is bit-identical to build-20261215-sb-irq7.json (commit 4988e65, same build date): the component change leaves the synthesized netlist unchanged.",
+    "The DSP microcontroller multicycle constraints apply (exceptions report)."
+   ]
+  }
+ },
+ "sidi": "not rebuilt: its compiled inputs and their hashes are identical to the previous commit",
+ "simulations": {
+  "mister-common": "passed",
+  "sidi-common": "passed",
+  "test_mister_sound": "passed, 44 checks with PC1512_MPU401; a mutant driving the SB request on DRQ 3 fails it (DRQ outside channel 1)",
+  "prepare_verify_only": "sidi (133 files) and mister (216 files) passed"
+ },
+ "lint": "both boards passed, Verilator 5.050, MiSTer with PC1512_MPU401"
+}

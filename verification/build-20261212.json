@@ -1,0 +1,91 @@
+{
+ "schema": "palimPC1512-build-record-v1",
+ "date": "2026-12-12",
+ "tool": "Intel Quartus Prime Lite 21.1",
+ "core_revision": "a6785b1",
+ "change": "SiDi 15 kHz through the line buffer at the 28.636 MHz pixel clock; shared About page",
+ "sidi": {
+  "device": "EP4CE22F17C8",
+  "seed": 1,
+  "optimization": "BALANCED",
+  "execution_unit": "compact",
+  "load_verify": false,
+  "logic_elements": 19336,
+  "logic_elements_available": 22320,
+  "registers": 5970,
+  "memory_bits": 353418,
+  "M9K": 58,
+  "M9K_available": 66,
+  "PLLs": 2,
+  "timing_passed": true,
+  "worst_setup_ns": {
+   "slow_85c": 0.092,
+   "slow_0c": 0.329,
+   "fast_0c": 1.167
+  },
+  "worst_hold_ns": {
+   "slow_85c": 0.242,
+   "slow_0c": 0.194,
+   "fast_0c": 0.079
+  },
+  "spi_miso_exception": {
+   "pin_delay_ns": 5.488,
+   "limit_ns": 5.6,
+   "SAM7S_worst_case_closed": false
+  },
+  "rbf_sha256": "4f0fe45a4efaecaad1236bb93a76864f408b3f7096d19532d1f34e28981e7310",
+  "fit_summary_sha256": "a70a7d1ab23bba8833280544f64ed86ea50339fd4743bc3ff51b16c28d957494",
+  "timing_summary_sha256": "50dbb5d179b5d9b6a377714d5b389eedb2fb51910380683bc0ecd6c612c19fe7",
+  "trials_same_sources": {
+   "note": "Worst slow-corner setup slack in ns; failures are the half-cycle path from the character RAM to pixel_irgb of the raster.",
+   "BALANCED": {
+    "1": 0.092,
+    "3": -0.061,
+    "7": -0.687
+   }
+  },
+  "previous": {
+   "date": "2026-12-12",
+   "logic_elements": 19364,
+   "worst_setup_ns": 0.086,
+   "worst_hold_ns": 0.147,
+   "seed": 1
+  }
+ },
+ "mister": {
+  "device": "5CSEBA6U23I7",
+  "seed": 7,
+  "execution_unit": "standard",
+  "load_verify": true,
+  "ALMs": 21968,
+  "ALMs_available": 41910,
+  "registers": 24598,
+  "RAM_blocks": 102,
+  "block_memory_bits": 711099,
+  "DSP": 40,
+  "PLLs": 4,
+  "timing_passed": true,
+  "worst_setup_ns": {
+   "slow_100c": 0.477,
+   "slow_-40c": 0.365
+  },
+  "worst_hold_ns_minimum": 0.022,
+  "rbf_sha256": "96b9f06d424d10101a28063eeecb8266617b6a27ad47d79a7180b364b4de383c",
+  "fit_summary_sha256": "048d2a20fa754b2f5bb09e647dc51d817e4fb196326505e27232dca3f3944f56",
+  "timing_summary_sha256": "21a63b88ead7abc8237ebf407b9a6fba1c87c6ed7ac702a8cc72dc8acb04495c",
+  "previous": {
+   "date": "2026-12-12",
+   "ALMs": 22085,
+   "RAM_blocks": 102,
+   "worst_setup_ns": 0.248,
+   "worst_hold_ns_minimum": 0.065
+  }
+ },
+ "video_clocks": {
+  "note": "Core video clocks use integer PLL counters only.",
+  "sidi_pixel": "27 MHz /N3 xM70 = 630 MHz VCO, C22 -> 28.636364 MHz (Cyclone IV, no fractional mode)",
+  "mister_pixel": "50 MHz /N5 xM63 = 630 MHz VCO, C22 -> 28.636364 MHz, fractional division N/A",
+  "mister_framework_hdmi": "sys/ pll_hdmi is a fractional PLL that the framework reprograms for each HDMI mode; sys/ is unchanged"
+ },
+ "physical_tested": false
+}

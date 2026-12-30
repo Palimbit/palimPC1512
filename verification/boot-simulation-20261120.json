@@ -1,0 +1,60 @@
+{
+  "schema": "palimbit-boot-simulation-v1",
+  "date": "2026-11-20",
+  "core_revision": "e40c8a9",
+  "board_model": "MiSTer service with the framework hps_io and an SDRAM command model",
+  "tool": "tools/boot_mister.py",
+  "bench_sha256": {
+    "sim/pc1512_mister_boot_lab.sv": "0a8077a07f1ee9322a6581292f68e84767d7f9e1ee00dfa32a54fe99281dc2dc",
+    "sim/pc1512_mister_boot.cpp": "57323681620769ba9d416cdebb869f0dcf6b0accb53a4625f10d87daa377e2a5",
+    "sim/hps_host.hpp": "794b59801f0b6916a9858b403aeddbf55bf3df18a0854167cdb3c6e659928608",
+    "sim/sdram_command_model.sv": "75563730a955a38f0378f448e4de3b3307e151de8e87a1769415c3a67d509821",
+    "tools/boot_mister.py": "67ea045fee575021c56bbee6cc37fce6f1085a090eeb2fac85baebcf6ecd6f30"
+  },
+  "user_files_not_in_repository": {
+    "bios_sha256": "34c78594567dcacac0fcf4cead5400af010a80d9f9fb3ede25c0db800a67dc3a",
+    "character_generator_sha256": "096b603d33160dfadbddfa0e32dcaf33b57b6aea98ee9fc8effa0e59723e57bb",
+    "disk_sha256": "342ed3d908cc4ee95cc5098f56fbb355236a61dd41c6e85002266f975f311b02",
+    "note": "Amstrad PC1512 BIOS V1, its character generator and an MS-DOS 3.2 system disk from the author's own collection. None is included or redistributed."
+  },
+  "runs": {
+    "warm": {
+      "passed": true,
+      "memory_test_skipped": true,
+      "how": "the bench writes 1234h to 0040:0072 before reset, as a Ctrl-Alt-Del does, so the BIOS skips its memory test",
+      "cycles_48MHz": 608436224,
+      "prompt_cycle": 354705068,
+      "sector_reads": 203,
+      "conventional_KiB": 640,
+      "root_files_on_disk": 42,
+      "root_files_seen_on_screen": 22,
+      "screen_sha256": "ba1ed951117e8e10b346c4db2843f2ea3b92e1a8e525fa26a319f5bc9572b08f",
+      "checked": "DOS reaches the A> prompt, DIR typed on the keyboard lists files, and every name left on the 25-line screen is in the FAT12 root directory of the disk"
+    },
+    "cold": {
+      "passed": false,
+      "memory_test_skipped": false,
+      "budget_cycles": 1200000000,
+      "observed": "POST completed with the BIOS banner and 640 KiB counted; the first sector was read at about 1.04e9 cycles and 119 sectors had been read when the budget ran out, before the DOS prompt",
+      "note": "Not a failure of the machine: the run was stopped by its cycle budget. The cold budget in the tool is now 2.6e9 cycles; that longer run has not been made."
+    },
+    "warm_with_shared_floppy_controller": {
+      "passed": true,
+      "memory_test_skipped": true,
+      "sources": "this revision: palim_fdc765 from palimPCPeripherals 8d783d2 in place of rtl/pc1512_fdc765.sv",
+      "cycles_48MHz": 608436224,
+      "prompt_cycle": 354705068,
+      "sector_reads": 203,
+      "screen_sha256": "ba1ed951117e8e10b346c4db2843f2ea3b92e1a8e525fa26a319f5bc9572b08f",
+      "same_cycles_and_screen_as_warm": true,
+      "same_user_files": true
+    }
+  },
+  "not_covered": [
+    "SiDi board model",
+    "writes to disk",
+    "hard disk",
+    "timing, fit or a real board",
+    "cycle accuracy against a real PC1512"
+  ]
+}

@@ -1,0 +1,121 @@
+{
+ "schema": "palimPC1512-build-record-v1",
+ "date": "2026-12-14",
+ "tool": "Intel Quartus Prime Lite 21.1",
+ "change": "Glyph read on the rising edge: the font read port takes its address with clock enable glyph_fetch (dot_ce && unit_start) and holds the glyph for the character; the raster resolves the text dot after the RAM. Removes the half-cycle path from the font RAM (clock1 = !clk) to the pixel register.",
+ "refs": "issue #9",
+ "baseline": "build-20261214-drive35.json (SiDi seed 1: 19,683 LE, 49 M9K, slow 85C setup 0.086 ns; seeds 3, 7, 10 failed on the half-cycle font path)",
+ "simulation": {
+  "font_path_equivalence": {
+   "tool": "tools/test_font_path.py",
+   "reference": "b822fe0",
+   "passed": true,
+   "cycles": 15863690,
+   "frames": 42,
+   "latency_clocks": 0,
+   "compared_every_clock": "all raster outputs, font ready/busy/error, RGBS transport outputs",
+   "coverage": "80/40-column text, 320 four-colour (both palettes, black-and-white), 640 two-colour, 16-colour 640x200, cursor, character blink, 9 mid-picture mode/palette changes, CRTC changes mid-picture, VDU reset, font reload while displayed, word-stream gaps, core dot rate and a fast random dot enable",
+   "negative_check": "glyph_fetch on every dot instead of each character start: detected"
+  },
+  "other": {
+   "runtime_font": "pass (with and without LOAD_VERIFY)",
+   "font_primitive_altera_mf": "pass (Cyclone IV E and Cyclone V)",
+   "sidi_font": "pass",
+   "mister_common": "pass",
+   "sidi_video": "pass",
+   "mister_analog": "pass",
+   "sidi_common": "fails as at b822fe0: native mode3 full menu beyond byte511 (unrelated to video)"
+  },
+  "lint": "tools/check_lint.py, Verilator 5.050: 0 messages, no open inputs, both boards"
+ },
+ "sidi": {
+  "device": "EP4CE22F17C8",
+  "seed_in_repository": 1,
+  "seeds": {
+   "1": {
+    "logic_elements": 19726,
+    "M9K": 49,
+    "timing_passed": true,
+    "worst_setup_ns": {
+     "slow_85c": 0.086,
+     "slow_0c": 0.55,
+     "fast_0c": 1.167
+    },
+    "worst_hold_ns": {
+     "slow_85c": 0.421,
+     "slow_0c": 0.384,
+     "fast_0c": 0.152
+    },
+    "worst_setup_excluding_SPI_DO_ns": {
+     "slow_85c": 0.233
+    },
+    "font_path_in_10_worst_setup_paths": false,
+    "spi_miso_total_slow_85c_ns": 5.494,
+    "rbf_sha256": "3656ddd6271504e044d759a628bb74acb4ed5d562231f13a6ede97ca46075401"
+   },
+   "3": {
+    "logic_elements": 19710,
+    "M9K": 49,
+    "timing_passed": true,
+    "worst_setup_ns": {
+     "slow_85c": 0.092,
+     "slow_0c": 0.55,
+     "fast_0c": 1.167
+    },
+    "worst_hold_ns": {
+     "slow_85c": 0.398,
+     "slow_0c": 0.377,
+     "fast_0c": 0.132
+    },
+    "worst_setup_excluding_SPI_DO_ns": {
+     "slow_85c": 0.233
+    },
+    "font_path_in_10_worst_setup_paths": false,
+    "spi_miso_total_slow_85c_ns": 5.488
+   },
+   "7": {
+    "logic_elements": 19706,
+    "M9K": 49,
+    "timing_passed": true,
+    "worst_setup_ns": {
+     "slow_85c": 0.061,
+     "slow_0c": 0.55,
+     "fast_0c": 1.167
+    },
+    "worst_hold_ns": {
+     "slow_85c": 0.39,
+     "slow_0c": 0.37,
+     "fast_0c": 0.127
+    },
+    "worst_setup_excluding_SPI_DO_ns": {
+     "slow_85c": 0.233
+    },
+    "font_path_in_10_worst_setup_paths": false,
+    "spi_miso_total_slow_85c_ns": 5.519
+   }
+  },
+  "spi_miso_exception": "applied by the timing script; within the 5.600 ns regression ceiling on every seed; SAM7S_worst_case_closed false as before"
+ },
+ "mister": {
+  "device": "5CSEBA6U23I7",
+  "seed": 7,
+  "ALMs": 22351,
+  "RAM_blocks": 93,
+  "timing_passed": true,
+  "worst_setup_ns": {
+   "slow_100c": 0.59,
+   "slow_m40c": 0.337,
+   "fast_100c": 3.301,
+   "fast_m40c": 3.63
+  },
+  "worst_hold_ns": {
+   "slow_100c": 0.159,
+   "slow_m40c": 0.042,
+   "fast_100c": 0.106,
+   "fast_m40c": 0.081
+  },
+  "rbf_sha256": "f18f099de6d8c29fb3bcf0b58a3f45495cbe94efaa658db46bdb1a9f95d9406c",
+  "note": "a first run stopped with a Quartus Analysis & Synthesis internal error (OPT adder balancing); the same sources built cleanly on the next run"
+ },
+ "physical_hardware_validated": false
+}

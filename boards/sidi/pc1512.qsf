@@ -1,0 +1,177 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+set_global_assignment -name FAMILY "Cyclone IV E"
+set_global_assignment -name DEVICE EP4CE22F17C8
+set_global_assignment -name TOP_LEVEL_ENTITY pc1512_sidi_pc_top
+set_global_assignment -name PROJECT_OUTPUT_DIRECTORY reports
+set_global_assignment -name NUM_PARALLEL_PROCESSORS 2
+set_global_assignment -name SEED 4
+set_global_assignment -name SDC_FILE pc1512-board.sdc
+set_global_assignment -name VERILOG_MACRO "SYNTHESIS=1"
+set_global_assignment -name VERILOG_MACRO "PC1512_FONT_CYCLONE_IV=1"
+set_global_assignment -name VERILOG_MACRO "PC1512_ALTERA_SPI_CLOCK=1"
+set_global_assignment -name VERILOG_MACRO "PC1512_ALTERA_CAPTURE_RAM=1"
+set_global_assignment -name RESERVE_ALL_UNUSED_PINS "AS INPUT TRI-STATED"
+set_global_assignment -name CYCLONEII_RESERVE_NCEO_AFTER_CONFIGURATION "USE AS REGULAR IO"
+set_global_assignment -name GENERATE_RBF_FILE ON
+set_global_assignment -name RESERVE_DATA0_AFTER_CONFIGURATION "USE AS REGULAR IO"
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to *
+set_instance_assignment -name FAST_OUTPUT_REGISTER ON -to SPI_DO
+set_instance_assignment -name CURRENT_STRENGTH_NEW "8MA" -to SPI_DO
+set_global_assignment -name CYCLONEII_OPTIMIZATION_TECHNIQUE BALANCED
+set_global_assignment -name AUTO_RESOURCE_SHARING ON
+set_instance_assignment -name FAST_OUTPUT_REGISTER ON -to "SDRAM_A[*]"
+set_instance_assignment -name FAST_OUTPUT_REGISTER ON -to "SDRAM_BA[*]"
+set_instance_assignment -name FAST_OUTPUT_REGISTER ON -to "SDRAM_nCS"
+set_instance_assignment -name FAST_OUTPUT_REGISTER ON -to "SDRAM_nRAS"
+set_instance_assignment -name FAST_OUTPUT_REGISTER ON -to "SDRAM_nCAS"
+set_instance_assignment -name FAST_OUTPUT_REGISTER ON -to "SDRAM_nWE"
+set_instance_assignment -name FAST_OUTPUT_REGISTER ON -to "SDRAM_DQML"
+set_instance_assignment -name FAST_OUTPUT_REGISTER ON -to "SDRAM_DQMH"
+set_instance_assignment -name FAST_OUTPUT_REGISTER ON -to "SDRAM_DQ[*]"
+set_instance_assignment -name FAST_OUTPUT_ENABLE_REGISTER ON -to "SDRAM_DQ[*]"
+set_instance_assignment -name FAST_INPUT_REGISTER ON -to "SDRAM_DQ[*]"
+set_global_assignment -name SYSTEMVERILOG_FILE palim8086_queue.sv
+set_global_assignment -name SYSTEMVERILOG_FILE palim8086_biu.sv
+set_global_assignment -name SYSTEMVERILOG_FILE palim8086_eu.sv
+set_global_assignment -name SYSTEMVERILOG_FILE palim8086_eu_compact.sv
+set_global_assignment -name SYSTEMVERILOG_FILE palim8086_minimal.sv
+set_global_assignment -name SYSTEMVERILOG_FILE palim8288.sv
+set_global_assignment -name SYSTEMVERILOG_FILE palim8086_maximum.sv
+set_global_assignment -name SYSTEMVERILOG_FILE palim8284.sv
+set_global_assignment -name SYSTEMVERILOG_FILE palim8086_inputs.sv
+set_global_assignment -name SYSTEMVERILOG_FILE palim8086_frontend.sv
+set_global_assignment -name SYSTEMVERILOG_FILE palim8086_isolated.sv
+set_global_assignment -name SYSTEMVERILOG_FILE pc1512_font_rom.sv
+set_global_assignment -name SYSTEMVERILOG_FILE pc1512_sdram_engine.sv
+set_global_assignment -name SYSTEMVERILOG_FILE pc1512_sdram_multiport.sv
+set_global_assignment -name SYSTEMVERILOG_FILE pc1512_capture_block.sv
+set_global_assignment -name SYSTEMVERILOG_FILE pc1512_capture_ram.sv
+set_global_assignment -name SYSTEMVERILOG_FILE pc1512_capture_scan.sv
+set_global_assignment -name SYSTEMVERILOG_FILE pc1512_capture_sdram.sv
+set_global_assignment -name SYSTEMVERILOG_FILE pc1512_raster.sv
+set_global_assignment -name SYSTEMVERILOG_FILE pc1512_rgb_scart.sv
+set_global_assignment -name SYSTEMVERILOG_FILE pc1512_row_scheduler.sv
+set_global_assignment -name SYSTEMVERILOG_FILE pc1512_scan_fifo.sv
+set_global_assignment -name SYSTEMVERILOG_FILE pc1512_sync.sv
+set_global_assignment -name SYSTEMVERILOG_FILE pc1512_vdu_auto.sv
+set_global_assignment -name SYSTEMVERILOG_FILE pc1512_vdu_memory_port.sv
+set_global_assignment -name SYSTEMVERILOG_FILE pc1512_vdu_pipeline.sv
+set_global_assignment -name SYSTEMVERILOG_FILE pc1512_vdu_plane_regs.sv
+set_global_assignment -name SYSTEMVERILOG_FILE pc1512_vdu_rgb.sv
+set_global_assignment -name SYSTEMVERILOG_FILE pc1512_vdu_status.sv
+set_global_assignment -name SYSTEMVERILOG_FILE palim_ems.sv
+set_global_assignment -name SYSTEMVERILOG_FILE pc1512_cpu_bus48.sv
+set_global_assignment -name SYSTEMVERILOG_FILE pc1512_cpu_vdu_core.sv
+set_global_assignment -name SYSTEMVERILOG_FILE palim_pit_channel.sv
+set_global_assignment -name SYSTEMVERILOG_FILE palim_pit8253.sv
+set_global_assignment -name SYSTEMVERILOG_FILE pc1512_system_control.sv
+set_global_assignment -name SYSTEMVERILOG_FILE pc1512_parallel.sv
+set_global_assignment -name SYSTEMVERILOG_FILE pc1512_mouse.sv
+set_global_assignment -name SYSTEMVERILOG_FILE pc1512_pic8259.sv
+set_global_assignment -name SYSTEMVERILOG_FILE pc1512_keyboard.sv
+set_global_assignment -name SYSTEMVERILOG_FILE pc1512_keyboard_rx.sv
+set_global_assignment -name SYSTEMVERILOG_FILE palim_fdc765_seek_delay.sv
+set_global_assignment -name SYSTEMVERILOG_FILE palim_fdc765.sv
+set_global_assignment -name SYSTEMVERILOG_FILE pc1512_uart8250.sv
+set_global_assignment -name SYSTEMVERILOG_FILE pc1512_uart_clock.sv
+set_global_assignment -name SYSTEMVERILOG_FILE pc1512_rtc146818.sv
+set_global_assignment -name SYSTEMVERILOG_FILE pc1512_rtc_clock.sv
+set_global_assignment -name SYSTEMVERILOG_FILE pc1512_dma8237.sv
+set_global_assignment -name SYSTEMVERILOG_FILE pc1512_dma_bus48.sv
+set_global_assignment -name SYSTEMVERILOG_FILE pc1512_dma_rqgt.sv
+set_global_assignment -name SYSTEMVERILOG_FILE pc1512_sidi_core.sv
+set_global_assignment -name SYSTEMVERILOG_FILE pc1512_sidi_service.sv
+set_global_assignment -name SYSTEMVERILOG_FILE pc1512_audio_budget_probe.sv
+set_global_assignment -name SYSTEMVERILOG_FILE pc1512_drive_noise.sv
+set_global_assignment -name SYSTEMVERILOG_FILE pc1512_floppy_noise_steps.sv
+set_global_assignment -name SYSTEMVERILOG_FILE pc1512_adlib.sv
+set_global_assignment -name SYSTEMVERILOG_FILE pc1512_xt_devices.sv
+set_global_assignment -name VERILOG_FILE jtopl2.v
+set_global_assignment -name VERILOG_FILE jtopl_acc.v
+set_global_assignment -name VERILOG_FILE jtopl_csr.v
+set_global_assignment -name VERILOG_FILE jtopl_div.v
+set_global_assignment -name VERILOG_FILE jtopl_lfo.v
+set_global_assignment -name VERILOG_FILE jtopl_pm.v
+set_global_assignment -name VERILOG_FILE jtopl_eg_cnt.v
+set_global_assignment -name VERILOG_FILE jtopl_eg_comb.v
+set_global_assignment -name VERILOG_FILE jtopl_eg_ctrl.v
+set_global_assignment -name VERILOG_FILE jtopl_eg_final.v
+set_global_assignment -name VERILOG_FILE jtopl_eg_pure.v
+set_global_assignment -name VERILOG_FILE jtopl_eg_step.v
+set_global_assignment -name VERILOG_FILE jtopl_eg.v
+set_global_assignment -name VERILOG_FILE jtopl_exprom.v
+set_global_assignment -name VERILOG_FILE jtopl_logsin.v
+set_global_assignment -name VERILOG_FILE jtopl_op.v
+set_global_assignment -name VERILOG_FILE jtopl_pg_comb.v
+set_global_assignment -name VERILOG_FILE jtopl_pg_inc.v
+set_global_assignment -name VERILOG_FILE jtopl_pg_sum.v
+set_global_assignment -name VERILOG_FILE jtopl_pg_rhy.v
+set_global_assignment -name VERILOG_FILE jtopl_pg.v
+set_global_assignment -name VERILOG_FILE jtopl_sh_rst.v
+set_global_assignment -name VERILOG_FILE jtopl_sh.v
+set_global_assignment -name VERILOG_FILE jtopl_slot_cnt.v
+set_global_assignment -name VERILOG_FILE jtopl_single_acc.v
+set_global_assignment -name VERILOG_FILE jtopl_timers.v
+set_global_assignment -name VERILOG_FILE jtopl_noise.v
+set_global_assignment -name VERILOG_FILE jtopl_mmr.v
+set_global_assignment -name VERILOG_FILE jtopl_reg.v
+set_global_assignment -name VERILOG_FILE jtopl_reg_ch.v
+set_global_assignment -name VERILOG_FILE jtopl.v
+set_global_assignment -name SYSTEMVERILOG_FILE pc1512_spi_rx_clock.sv
+set_global_assignment -name SYSTEMVERILOG_FILE pc1512_mist_spi.sv
+set_global_assignment -name SYSTEMVERILOG_FILE pc1512_mist_osd.sv
+set_global_assignment -name SYSTEMVERILOG_FILE pc1512_mist_inputs.sv
+set_global_assignment -name SYSTEMVERILOG_FILE pc1512_sidi_manager.sv
+set_global_assignment -name SYSTEMVERILOG_FILE pc1512_sidi_pc_top.sv
+set_global_assignment -name SYSTEMVERILOG_FILE pc1512_sidi_pll.sv
+set_global_assignment -name SYSTEMVERILOG_FILE pc1512_sdram_phy.sv
+set_global_assignment -name SYSTEMVERILOG_FILE pc1512_video_uniform.sv
+set_global_assignment -name SYSTEMVERILOG_FILE pc1512_uniform_pixel_clock.sv
+set_global_assignment -name SYSTEMVERILOG_FILE pc1512_posted_writes.sv
+set_global_assignment -name SYSTEMVERILOG_FILE pc1512_sdram_clock_bridge.sv
+set_global_assignment -name SYSTEMVERILOG_FILE pc1512_read_buffer_bram.sv
+set_global_assignment -name SYSTEMVERILOG_FILE pc1512_code_read_ahead.sv
+set_global_assignment -name SYSTEMVERILOG_FILE pc1512_posted_cpu_bus48.sv
+source pc1512-pins.qsf
+set_instance_assignment -name WEAK_PULL_UP_RESISTOR ON -to SPI_DO
+set_instance_assignment -name WEAK_PULL_UP_RESISTOR ON -to SPI_SS2
+set_instance_assignment -name WEAK_PULL_UP_RESISTOR ON -to SPI_SS3
+set_instance_assignment -name WEAK_PULL_UP_RESISTOR ON -to CONF_DATA0
+set_instance_assignment -name WEAK_PULL_UP_RESISTOR ON -to UART_RXD
+
+set_global_assignment -name LAST_QUARTUS_VERSION "21.1.0 Lite Edition"
+set_global_assignment -name RESERVE_ALL_UNUSED_PINS_NO_OUTPUT_GND "AS INPUT TRI-STATED"
+set_global_assignment -name SYSTEMVERILOG_FILE pc1512_monitor.sv
+
+set_global_assignment -name SYSTEMVERILOG_FILE pc1512_runtime_font.sv
+
+set_global_assignment -name SYSTEMVERILOG_FILE palim_amstrad_xt_keyboard.sv
+
+set_global_assignment -name SYSTEMVERILOG_FILE palim_amstrad_xt_keyboard_rx.sv
+
+set_global_assignment -name SYSTEMVERILOG_FILE palim_amstrad_xt_mouse.sv
+
+set_global_assignment -name SYSTEMVERILOG_FILE palim_drive_sound_pcm.sv
+set_global_assignment -name SYSTEMVERILOG_FILE palim_drive_sound_floppy.sv
+
+set_global_assignment -name SYSTEMVERILOG_FILE palim_fdc765_step_events.sv
+
+set_global_assignment -name SYSTEMVERILOG_FILE palim_dma8237.sv
+
+set_global_assignment -name SYSTEMVERILOG_FILE palim_pic8259.sv
+
+set_global_assignment -name SYSTEMVERILOG_FILE palim_uart8250.sv
+
+set_global_assignment -name SYSTEMVERILOG_FILE palim_uart_clock48.sv
+
+set_global_assignment -name SYSTEMVERILOG_FILE palim_xt_fixed_disk.sv
+
+set_global_assignment -name FITTER_EFFORT "STANDARD FIT"
+
+set_global_assignment -name PLACEMENT_EFFORT_MULTIPLIER "2.0"
+
+set_global_assignment -name ROUTER_TIMING_OPTIMIZATION_LEVEL "MAXIMUM"
+
+set_global_assignment -name SYSTEMVERILOG_FILE palim_rtc146818.sv
+set_global_assignment -name SYSTEMVERILOG_FILE palim_battery_rtc.sv
+set_global_assignment -name SYSTEMVERILOG_FILE palim_battery_media.sv

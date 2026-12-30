@@ -1,0 +1,28 @@
+{
+  "schema": "pc1512-board-source-v1",
+  "project": "pc1512-fpga",
+  "commit": "ef1062d9183dbfd5e3a014cf1061da5f8662b917",
+  "license": "MIT (placeholder during private development, never distributed)",
+  "current_license": "GPL-3.0-or-later",
+  "files_sha256": {
+    "pc1512_sidi_pll.sv": "19403b71bfe0d46d88c53aaf2dd7038c22cc6f69ed4a1f1b7837239f136c660f",
+    "pc1512_sdram_phy.sv": "a1f3505176a3269be98efad2148a2eaaafd5c27359031769ca356af0f118c7f3",
+    "pins.qsf": "c1d91df8db56b9d2eab02b938ac8b250a4c320551b3c0679c3a00972632eae04",
+    "LICENSE": "927ff83da6b35e6bc15d1e5eb4d1a76c5707d90b6fe1d631a90414424828e8a3"
+  },
+  "git_blobs_sha256": {
+    "pc1512_sidi_pll.sv": "19403b71bfe0d46d88c53aaf2dd7038c22cc6f69ed4a1f1b7837239f136c660f",
+    "pc1512_sdram_phy.sv": "a1f3505176a3269be98efad2148a2eaaafd5c27359031769ca356af0f118c7f3",
+    "pins.qsf": "ebda9c6021de4ebca180abe438f2fc197d5b7008ab1aaad776399ac1084ca51f",
+    "LICENSE": "927ff83da6b35e6bc15d1e5eb4d1a76c5707d90b6fe1d631a90414424828e8a3"
+  },
+  "dependencies": {
+    "pc1512_sidi_pll.sv": "Quartus altpll; simulation model kept separate",
+    "pc1512_sdram_phy.sv": "48MHz service and forwarded185deg"
+  },
+  "notes": "Validated worktree bytes. Git LF vs checkout CRLF is recorded and normalized equivalence checked; no original rewritten.",
+  "simulation_files_sha256": {
+    "sdram_pin_model.sv": "62c628bbc1fa8971e2ecae63ca6dff4627e503d2d41ce9cfb0e8145f387fcf92",
+    "sidi_ideal_pll.sv": "a7d32eb93a7c6320e3c7400d75068be66a581d227646e59db0b92fe6ceed8b9c"
+  }
+}

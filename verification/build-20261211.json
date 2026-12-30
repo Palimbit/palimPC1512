@@ -1,0 +1,126 @@
+{
+ "schema": "palimPC1512-build-record-v1",
+ "date": "2026-12-11",
+ "tool": "Intel Quartus Prime Lite 21.1",
+ "core_revision": "4b444d6",
+ "components": {
+  "palim8086": "12d51ec54eaea92e6f3e2ef59ec570a2cb92bcc5",
+  "palimDriveSound": "888947e4c057fa859c5ac4d256bcee538cc9d34a",
+  "palimEMS": "dd698d738c250d0c34bc19b1df06c6d65654c2e4",
+  "palimPCPeripherals": "dd02e02b9a8c7b7a9a045eb6c16c598f6a00e223",
+  "palimXT-HDC": "a7123ab012e678889c22a41b7ff05c6b33d29784"
+ },
+ "sidi": {
+  "device": "EP4CE22F17C8",
+  "seed": 3,
+  "optimization": "BALANCED",
+  "execution_unit": "compact",
+  "load_verify": false,
+  "logic_elements": 19406,
+  "logic_elements_available": 22320,
+  "registers": 5964,
+  "memory_bits": 353418,
+  "M9K": 58,
+  "M9K_available": 66,
+  "multipliers_9bit": 10,
+  "PLLs": 2,
+  "timing_passed": true,
+  "worst_setup_ns": {
+   "slow_85c": 0.092,
+   "slow_0c": 0.55,
+   "fast_0c": 1.167
+  },
+  "worst_hold_ns": {
+   "slow_85c": 0.412,
+   "slow_0c": 0.382,
+   "fast_0c": 0.139
+  },
+  "spi_miso_exception": {
+   "pin_delay_ns": 5.488,
+   "limit_ns": 5.6,
+   "SAM7S_worst_case_closed": false
+  },
+  "rbf_sha256": "4f89bbf43cd2141e4f7e2a89acfa46dfd685fa5e917dd69a45a73142d396e4b6",
+  "fit_summary_sha256": "c486b5c14387e3478f5a2a8409bbfd6f2387e8a86f65e0fa97a9ed62748ab0a2",
+  "timing_summary_sha256": "ed88522323a694d745be8dbdbcde0bed2eb8c2aef6be7c6d5c8dcc8efbc2e13b",
+  "trials_same_sources": {
+   "note": "Worst slow-corner setup slack in ns. Every failure is the half-cycle path from the character RAM to pixel_irgb of the raster.",
+   "AREA": {
+    "1": -0.503,
+    "2": -0.335,
+    "3": -0.444,
+    "4": -0.747,
+    "5": -0.422,
+    "7": -0.368
+   },
+   "BALANCED": {
+    "1": 0.015,
+    "2": -0.022,
+    "3": 0.092,
+    "7": 0.086
+   },
+   "logic_elements_AREA_seed2": 18582
+  },
+  "previous": {
+   "date": "2026-11-20",
+   "logic_elements": 20770,
+   "execution_unit_logic_elements": 7449,
+   "note": "standard unit, AREA, seed 2"
+  },
+  "execution_unit_logic_elements": 5386
+ },
+ "mister": {
+  "device": "5CSEBA6U23I7",
+  "seed": 7,
+  "execution_unit": "standard",
+  "load_verify": true,
+  "ALMs": 21779,
+  "ALMs_available": 41910,
+  "registers": 24321,
+  "memory_bits": 555451,
+  "M10K": 83,
+  "M10K_available": 553,
+  "DSP": 40,
+  "PLLs": 3,
+  "timing_passed": true,
+  "worst_setup_ns": {
+   "slow_100c": 0.435,
+   "slow_-40c": 0.293
+  },
+  "worst_hold_ns_minimum": 0.061,
+  "rbf_sha256": "0ddf416e5fdaa3e26473d3693ceb5230654cad98ea2267910a2eda06abffa539",
+  "fit_summary_sha256": "0a67334fe27b00f18654e3695904435b2fdc60f74fe58b5c9f43a933f09d2d63",
+  "timing_summary_sha256": "cb090065a40e161401c2f0124266236f3b3324a1507218336406a9bcdbce55e1",
+  "previous": {
+   "date": "2026-11-20",
+   "ALMs": 21799
+  }
+ },
+ "checks": {
+  "lint": "tools/check_lint.py, Verilator 5.050, both boards pass with no message and no open input",
+  "simulations": [
+   "test_prepare",
+   "test_font_hosts sidi-common (with and without LOAD_VERIFY)",
+   "test_font_hosts sidi-font",
+   "test_font_hosts mister-common"
+  ],
+  "boot_mister_warm": {
+   "passed": true,
+   "cycles_48MHz": 608436224,
+   "prompt_cycle": 354705068,
+   "sector_reads": 203,
+   "root_files_seen_on_screen": 22,
+   "screen_sha256": "ba1ed951117e8e10b346c4db2843f2ea3b92e1a8e525fa26a319f5bc9572b08f",
+   "same_as_20261120": true,
+   "user_files": "the same BIOS, character generator and DOS disk as verification/boot-simulation-20261120.json"
+  },
+  "check_release": true
+ },
+ "not_covered": [
+  "SiDi simulation of the whole machine",
+  "a real board: neither bitstream has been loaded",
+  "the MiST firmware's handling of the new menu, read from its source, not run"
+ ],
+ "physical_tested": false,
+ "publication_authorized": false
+}

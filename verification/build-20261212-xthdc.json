@@ -1,0 +1,58 @@
+{
+ "schema": "palimPC1512-build-record-v1",
+ "date": "2026-12-12",
+ "tool": "Intel Quartus Prime Lite 21.1",
+ "change": "Clean-room XT fixed disk controller palim_xt_fixed_disk (palimXT-HDC 7568ea5, TIMING_MODE 1) replaces the 86Box-derived palim_xt_hdc and its wrapper",
+ "components": {
+  "palimXT-HDC": "7568ea5 (built); b45cbe3 pinned, same RTL, stronger bench"
+ },
+ "controller_area": {
+  "sidi": {"logic_elements": 1052, "registers": 377, "M9K": 1, "DSP_9x9_or_18x18": 2},
+  "mister": {"ALMs_needed": 424.1, "registers": 411, "M10K": 1, "DSP": 1},
+  "previous_controller": {"sidi_logic_elements": 802, "sidi_M9K": 1, "mister_ALMs": 288, "mister_M10K": 1}
+ },
+ "sidi": {
+  "device": "EP4CE22F17C8",
+  "seed": 10,
+  "logic_elements": 19657,
+  "logic_elements_available": 22320,
+  "registers": 6128,
+  "memory_bits": 357514,
+  "timing_passed": true,
+  "worst_setup_ns": {"slow_85c": 0.081, "slow_0c": 0.550, "fast_0c": 1.167},
+  "worst_hold_ns": {"slow_85c": 0.380, "slow_0c": 0.358, "fast_0c": 0.116},
+  "spi_miso_exception": {"pin_delay_ns": 5.499, "limit_ns": 5.6, "SAM7S_worst_case_closed": false},
+  "rbf_sha256": "52fe964393f923039ab69c5023b0353b29dde2ac0eeb8c3dac2d456773c37607",
+  "fit_summary_sha256": "fc6561fc220812735ec5a31b163d6acf1dcdc6fafc7e1d6ca3f7eb0a61c37cb7",
+  "timing_summary_sha256": "227f54755d4b7039bda727045e8ad1579cbea9a74d84c30928ae52a2b8bba76b",
+  "trials_same_sources": {
+   "note": "Worst slow-corner setup slack in ns; every failure is the half-cycle path from the character RAM to pixel_irgb of the raster, not the disk controller.",
+   "BALANCED": {"1": -0.659, "2": -0.185, "3": -0.644, "4": -0.180, "5": -0.342, "6": -0.648, "7": -0.259, "8": -0.350, "9": -0.078, "10": 0.081}
+  }
+ },
+ "mister": {
+  "device": "5CSEBA6U23I7",
+  "seed": 7,
+  "ALMs": 22607,
+  "ALMs_available": 41910,
+  "registers": 24628,
+  "RAM_blocks": 102,
+  "block_memory_bits": 715195,
+  "DSP": 40,
+  "timing_passed": true,
+  "worst_setup_ns": {"slow_100c": 0.576, "slow_-40c": 0.390},
+  "worst_hold_ns_minimum": 0.018,
+  "rbf_sha256": "3d4d5333bb772d6c21eb84c528d253a730f6780d7a73fca5f5592981a658c509",
+  "fit_summary_sha256": "ecd0ae0fbef5c1ddcddbd3b3b1b794d70eaedd13f3af514a3ad25e21ea9e2d83",
+  "timing_summary_sha256": "8330dbf4ec3be637f828c7b8792e2c9270678e2c63cfebd77c2dc3e3bf796522",
+  "first_attempt": "palimXT-HDC bd1efb9 missed setup by 5.400 ns inside the controller (interleave slot arithmetic); fixed in 7568ea5"
+ },
+ "checks": {
+  "lint": "tools/check_lint.py, both boards, passed",
+  "simulations": ["test_prepare", "test_font_hosts sidi-common (with and without LOAD_VERIFY)", "test_font_hosts sidi-font", "test_font_hosts mister-common"],
+  "controller_bench": "palimXT-HDC tools/run_fixed_disk_bench.py: instant, period and inverted C/D variants pass"
+ },
+ "seed_in_repository": "boards/sidi/pc1512.qsf and the SiDi profile now use SEED 10, the only passing seed of the ten tried",
+ "physical_tested": false,
+ "publication_authorized": false
+}

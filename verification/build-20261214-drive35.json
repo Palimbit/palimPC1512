@@ -1,0 +1,104 @@
+{
+ "schema": "palimPC1512-build-record-v1",
+ "date": "2026-12-14",
+ "tool": "Intel Quartus Prime Lite 21.1",
+ "change": "palimDriveSound 9b18be6 (packed tables) with the 5.25-inch and 3.5-inch sets; A: plays the 5.25-inch set, B: (720K) the 3.5-inch set; per-drive motor and steps",
+ "baseline": "build-20261214-area.json (SiDi seed 1: 19,654 LE, 49 M9K; MiSTer seed 7: 22,204 ALM, 93 RAM blocks)",
+ "drive_sound_player": {
+  "sidi": {
+   "logic_elements": 292,
+   "memory_bits": 15104,
+   "M9K": 3,
+   "before": {
+    "logic_elements": 166,
+    "memory_bits": 8448,
+    "M9K": 3
+   }
+  },
+  "mister": {
+   "ALMs_needed": 107.6
+  }
+ },
+ "sidi": {
+  "device": "EP4CE22F17C8",
+  "seed_in_repository": 10,
+  "seeds": {
+   "1": {
+    "logic_elements": 19683,
+    "M9K": 49,
+    "timing_passed": true,
+    "worst_setup_ns": {
+     "slow_85c": 0.086,
+     "slow_0c": 0.55,
+     "fast_0c": 1.167
+    },
+    "worst_hold_ns": {
+     "slow_85c": 0.42,
+     "slow_0c": 0.384,
+     "fast_0c": 0.149
+    },
+    "rbf_sha256": "6f6d7355f48347907a80b4d0fe5a7a2d1a95d104ac5bb1867595ee40b7c8d038"
+   },
+   "3": {
+    "logic_elements": 19686,
+    "M9K": 49,
+    "timing_passed": false,
+    "worst_setup_ns": {
+     "slow_85c": -0.003,
+     "slow_0c": 0.55,
+     "fast_0c": 1.167
+    },
+    "worst_hold_ns": {
+     "slow_85c": 0.393,
+     "slow_0c": 0.376,
+     "fast_0c": 0.131
+    },
+    "failing_path": "half-cycle path from the runtime font RAM to the vdu_rgb pixel register, as in earlier trials"
+   },
+   "7": {
+    "logic_elements": 19701,
+    "M9K": 49,
+    "timing_passed": false,
+    "worst_setup_ns": {
+     "slow_85c": -0.394,
+     "slow_0c": 0.254,
+     "fast_0c": 1.167
+    },
+    "worst_hold_ns": {
+     "slow_85c": 0.381,
+     "slow_0c": 0.361,
+     "fast_0c": 0.123
+    },
+    "failing_path": "half-cycle path from the runtime font RAM to the vdu_rgb pixel register, as in earlier trials"
+   },
+   "10": {
+    "logic_elements": 19691,
+    "M9K": 49,
+    "timing_passed": false,
+    "worst_setup_ns": {
+     "slow_85c": -0.421,
+     "slow_0c": 0.268,
+     "fast_0c": 1.167
+    },
+    "worst_hold_ns": {
+     "slow_85c": 0.432,
+     "slow_0c": 0.383,
+     "fast_0c": 0.148
+    },
+    "failing_path": "half-cycle path from the runtime font RAM to the vdu_rgb pixel register, as in earlier trials"
+   }
+  },
+  "spi_miso_exception": "applied by the timing script; SAM7S_worst_case_closed false as before"
+ },
+ "mister": {
+  "device": "5CSEBA6U23I7",
+  "seed": 7,
+  "ALMs": 22327,
+  "RAM_blocks": 93,
+  "timing_passed": true,
+  "worst_setup_ns": 0.453,
+  "worst_hold_ns": 0.014,
+  "rbf_sha256": "3adac76e348367d186a219bb3740dc7ce7ef6c2111fd57b4a9b82daa58584df3"
+ },
+ "physical_hardware_validated": false
+}

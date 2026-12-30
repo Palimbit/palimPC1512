@@ -1,0 +1,44 @@
+{
+ "schema": 2,
+ "date": "2026-12-30",
+ "version": "0.1.0",
+ "repository": "palimPC1512",
+ "source_manifest_sha256": "b8f27323307011d71dd8dca8d037deaee43867f2e572964a1c2e3db5758f27af",
+ "quartus": "21.1.0 Lite",
+ "slack": "worst corner, ns",
+ "command": "tools/build.py --date 261230",
+ "sidi": {
+  "source_commit": "46ba991780f36344d4c5b94aff2b0acbbdb61fc6",
+  "seed": 4,
+  "logic_elements": 20130,
+  "of": 22320,
+  "setup": 0.233,
+  "setup_note": "without SPI_DO, which has its own check; see spi_do",
+  "spi_do": {
+   "margin_at_worst_case_microcontroller_figures": {
+    "slow_85C": -1.378,
+    "slow_0C": -0.846,
+    "fast_0C": 0.981
+   },
+   "accepted": true,
+   "pin_delay_slow_85C": 5.508,
+   "limit_on_pin_delay": 5.6,
+   "margin_to_that_limit": 0.092
+  },
+  "hold": 0.142,
+  "rbf_sha256": "fe797d7b3887bd69f41afd3f1c2d68ce3983ae79476bf3983f0d0e73b42e4c5c"
+ },
+ "mister": {
+  "source_commit": "46ba991780f36344d4c5b94aff2b0acbbdb61fc6",
+  "seed": 3,
+  "alm": 34033,
+  "of": 41910,
+  "ram_blocks": 99,
+  "dsp_blocks": 41,
+  "setup": 0.181,
+  "hold": 0.081,
+  "hdmi_counter": "PLLOUTPUTCOUNTER_X0_Y5_N1",
+  "rbf_sha256": "35b8ca2d572d7367697080146b6a0cb87eef6f63fec9c39870af84396cbd186d"
+ },
+ "note": "Bitstreams of version 0.1.0. source_commit is the commit of the development repository each one was built from; the later commits change text and records, not compiler inputs. Fit and timing analysis: a test on a board is another thing, see the README."
+}

@@ -1,0 +1,68 @@
+{
+ "schema": "palimPC1512-build-record-v1",
+ "date": "2026-12-17",
+ "tool": "Intel Quartus Prime Lite 21.1",
+ "change": "Release clean-up: components pinned to their cleaned-up mains (palim8086 1347849, palimPCPeripherals 40063c3, palimEMS 2084427, palimXT-HDC 39f9656, palimDriveSound ec2399a, palimSoundBlaster b5aeba2); comments and headers describe the circuit only; unused files removed (pc1512_xebec, pc1512_read_buffer, pc1512_video_output, pc1512_read_reservation and the MiSTer copy of pc1512_posted_cpu_bus48, now taken from rtl/); simulation-only counters removed; documentation updated. No intended change of behaviour.",
+ "commit": "the commit that adds this record, on cleanup/release from main 18adb04",
+ "physical_tested": false,
+ "builds": {
+  "sidi": {
+   "seed": 1,
+   "area": "19,807 LE",
+   "memory": "49 / 66 M9K",
+   "core_setup_excl_SPI_DO": 0.233,
+   "timing_summary_min": {
+    "setup": 0.09,
+    "hold": 0.026
+   },
+   "corners": {
+    "slow_85c": {
+     "setup": 0.09,
+     "hold": 0.434
+    },
+    "slow_0c": {
+     "setup": 0.55,
+     "hold": 0.292
+    },
+    "fast_0c": {
+     "setup": 1.167,
+     "hold": 0.026
+    }
+   },
+   "rbf_sha256": "b3f638997fb58a9e5238706a14f396bfeb4ac47969a6057b5a7acee7f6eab496",
+   "readme_sha256": "924182656c7ea4480bc11760a8ca8c9668d8dfca21264012f4b00cefa9ed23ab",
+   "notes": [
+    "The 0.090 ns setup is the SPI_DO output path (accepted exception, SAM7S worst case not closed); the worst core path is 0.233 ns, as in build-20261217-analog-auto.json, which had 19,764 LE."
+   ]
+  },
+  "mister": {
+   "seed": 7,
+   "area": "25,060 ALM",
+   "memory": "97 / 553 RAM blocks",
+   "dsp_blocks": "41 / 112",
+   "timing_summary_min": {
+    "setup": 0.378,
+    "hold": 0.061
+   },
+   "rbf_sha256": "19c0b9e34bdbcfe342ee167090516e7d745b6a65cbdaa10002c6a5d0b1ce33c3",
+   "readme_sha256": "6e1362c1f8c44f98b07ee869cfa7dbf36a26ae13bdf772a523bc3b300066cf81",
+   "notes": [
+    "build-20261217-analog-auto.json with the same seed had 25,578 ALM, setup 0.441 ns, hold 0.021 ns; the ALM count varies with placement."
+   ]
+  }
+ },
+ "simulations": {
+  "mister-common": "passed, result identical to the run before the clean-up",
+  "sidi-common": "passed, result identical to the run before the clean-up; menu unchanged and terminated within 1024 bytes",
+  "sidi-font": "passed, identical",
+  "test_mister_sound": "passed, 44 checks, identical",
+  "test_mister_analog": "passed, identical",
+  "test_runtime_font": "passed; only the recorded source hash differs (header comment of rtl/pc1512_runtime_font.sv)",
+  "test_font_path": "passed, identical",
+  "test_sidi_video": "passed, identical",
+  "test_prepare": "passed",
+  "check_release": "passed",
+  "prepare_verify_only": "sidi (129 files) and mister (212 files) passed"
+ },
+ "lint": "both boards passed, Verilator 5.050, no open inputs"
+}

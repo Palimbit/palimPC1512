@@ -1,0 +1,41 @@
+{
+ "schema": 2,
+ "date": "2026-12-28",
+ "version": "0.1.0",
+ "repository": "palimPC1512",
+ "source_manifest_sha256": "664371f74bfecca67e500ee873df0dbf83e6827345b4516d0dc40ccc63cce10e",
+ "quartus": "21.1.0 Lite",
+ "slack": "worst corner, ns",
+ "sidi": {
+  "source_commit": "d02e34800f79db80aa04e15b6f11aa1e6fdd35a3",
+  "seed": 3,
+  "logic_elements": 20173,
+  "of": 22320,
+  "setup": 0.233,
+  "setup_note": "without SPI_DO, which has its own check; see spi_do",
+  "spi_do": {
+   "margin_at_worst_case_microcontroller_figures": {
+    "slow_85C": -1.376,
+    "slow_0C": -0.842,
+    "fast_0C": 0.992
+   },
+   "accepted": true,
+   "limit_on_pin_delay": 5.6,
+   "margin_to_that_limit": 0.074
+  },
+  "hold": 0.147,
+  "rbf_sha256": "895c6c1d4f2b03e4625ec7e5dc1b25d47baefd96d0fd0e0161b0104c3fd0002a"
+ },
+ "mister": {
+  "source_commit": "fd2cedc48a3e4efb7eb21f2b9195fb770283e793",
+  "seed": 3,
+  "alm": 34262,
+  "of": 41910,
+  "ram_blocks": 99,
+  "dsp_blocks": 41,
+  "setup": 0.385,
+  "hold": 0.077,
+  "rbf_sha256": "9a70d9f762fc738dcc6104a8b5bc73190def0f28bd6c9a63b2c6b30785d01451"
+ },
+ "note": "Earlier builds, not published: the bitstreams of version 0.1.0 are those in build-20261230.json. source_commit is a commit of an earlier history of the release repository, which is no longer there. Fit and timing analysis: a test on a board is another thing, see the README."
+}

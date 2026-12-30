@@ -1,0 +1,61 @@
+{
+ "schema": "palimPC1512-build-record-v1",
+ "date": "2026-12-19",
+ "tool": "Intel Quartus Prime Lite 21.1",
+ "change": "MiSTer only: vendor/palim8087 moved from 15bd67f to 6352c4b (Palimbit/palim8087#11). The 8087 discards a code fetch that was on the bus when the 8086 flushed its queue; before, it pushed those bytes into its copy of the queue, lost step with the CPU in the ROS loop that loads the CRTC and ignored every ESC instruction until the next reset. Socket wiring and OSD unchanged.",
+ "commit": "the commit that adds this record, on feature/mister-8087 after 87952e8",
+ "physical_tested": false,
+ "board_observation_before": "Build c10e68a4 (palim8087 15bd67f) on the MiSTer, status 0x100040b0 (8087: Yes): P87CHECK FAIL 1.",
+ "builds": {
+  "mister": {
+   "seed": 7,
+   "area": "33,992 ALM",
+   "registers": 33058,
+   "memory": "99 / 553 RAM blocks (M10K), 678,459 bits",
+   "dsp_blocks": "41 / 112",
+   "timing_summary_min": {
+    "setup": 0.068,
+    "hold": 0.059
+   },
+   "corners": {
+    "slow_100c": {
+     "setup": 0.384,
+     "hold": 0.185
+    },
+    "slow_-40c": {
+     "setup": 0.068,
+     "hold": 0.059
+    },
+    "fast_100c": {
+     "setup": 3.207,
+     "hold": 0.098
+    },
+    "fast_-40c": {
+     "setup": 3.695,
+     "hold": 0.075
+    }
+   },
+   "worst_setup_paths": "ascal HDMI scaler",
+   "rbf_sha256": "975ed99fd7f4cb84a47013565d495a35aaedc22e303de735051a451637deadc3",
+   "readme_sha256": "14fa63ed6846dda2e838fb8c05fd5959a3675c42d65240102ed4f48e3affa8fb"
+  },
+  "sidi": {
+   "rebuilt": false,
+   "notes": [
+    "No SiDi input changed: prepare.py --verify-only sidi checks the same 129 files and hashes."
+   ]
+  }
+ },
+ "simulations": {
+  "test_ndp_socket": "passed, eight cases: zero-wait memory fitted and empty; the CPU bus adapter with a 6-clock memory port, direct READY on and off, fitted, and empty; the same with a 45-clock memory port, DMA requests on RQ/GT0 every 720 service clocks and a timer interrupt every 3000, direct READY on and off, fitted, and empty. Every program runs I/O, a string move, the ROS CRTC loop and the ROS 8087 probe before FNINIT and FNSTCW without WAIT to an odd address. With the 8087 the control word reads 03FFh; empty, A55Ah stays.",
+  "slow_cases_with_15bd67f": "both fitted cases fail as on the board (A55Ah, no 8087 bus cycle)",
+  "whole_machine": "Local run of the MiSTer machine bench (hps_io, service, SDRAM model) with a PC1512 ROS and a DOS disk, warm start, 8087 forced fitted: with 15bd67f the 8087 tracker faulted at service clock 125,160,934 in the ROS CRTC loop; with 6352c4b no tracking, pin or memory fault through the run (see the report of this build). ROS, font and disk are not in the repository.",
+  "test_prepare": "passed",
+  "check_release": "passed",
+  "prepare_verify_only": "sidi (129 files) and mister (268 files) passed"
+ },
+ "lint": "both boards passed, Verilator 5.050, no open inputs",
+ "open": [
+  "Not run on a board yet."
+ ]
+}

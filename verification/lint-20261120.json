@@ -1,0 +1,39 @@
+{
+ "schema": "palimPC1512-lint-record-v1",
+ "date": "2026-11-20",
+ "tool": "Verilator 5.050, -Wall",
+ "command": "python tools/check_lint.py",
+ "result": {
+  "sidi": {
+   "files": 118,
+   "messages": 0,
+   "inputs_checked": 1495,
+   "open_inputs": 0
+  },
+  "mister": {
+   "files": 120,
+   "messages": 0,
+   "inputs_checked": 1561,
+   "open_inputs": 0
+  }
+ },
+ "before": {
+  "sidi_warnings_own_files": 333,
+  "note": "First full run, without the synthesis macros, before any waiver."
+ },
+ "changes": [
+  "operands extended to the width their expression already had",
+  "integer parameters used as conditions compared with zero",
+  "unused signals and the three reset warnings waived in place, no logic removed"
+ ],
+ "bitstreams_unchanged": {
+  "sidi_rbf_sha256": "37bd1ab80f65faa0343cf4f30fd98a10258829f8240a2ae61d83e7d77347910f",
+  "mister_rbf_sha256": "ea614d521d606a85fd014b6b4505233d7bcb41bdd510803b990e019323e8ce71",
+  "note": "Both boards were rebuilt after the changes and the bitstreams are byte-identical to those of verification/build-20261120.json."
+ },
+ "manifest_sha256": "08ea77cb1a9d3f1c68abda9f0e296a4ff08998c64c0c219b6d6323197c0f8262",
+ "limits": [
+  "Only the synthesis configuration is linted, not the alternative branches used in simulation",
+  "jtopl, the MiSTer framework and the Palimbit components are not linted here"
+ ]
+}
